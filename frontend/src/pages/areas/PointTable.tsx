@@ -60,7 +60,7 @@ export function PointTable({ detail, onEdit }: { detail: AreaDetail; onEdit: (ta
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold">{point.name}</span>
                       {!point.isActive && (
-                        <span className="inline-flex min-h-6 items-center rounded-sm bg-idle-bg px-1.5 text-xs font-semibold whitespace-nowrap text-idle">
+                        <span className="inline-flex min-h-6 items-center rounded-none bg-idle-bg px-1.5 text-xs font-semibold whitespace-nowrap text-idle">
                           ปิดใช้งาน
                         </span>
                       )}

@@ -49,7 +49,7 @@ export function HistoryTable({ entries, emptyText, footer }: HistoryTableProps) 
             <td className="whitespace-nowrap tabular-nums">{formatDayTime(entry.occurredAt)}</td>
             <td>{entry.actorName}</td>
             <td>
-              <div className="flex flex-col items-start gap-1.5"><span className="rounded-sm border border-idle-border bg-idle-bg px-2 py-0.5 text-xs font-semibold text-text-3">{actionText(entry.action)}</span><span>{entry.summary}</span></div>
+              <div className="flex flex-col items-start gap-1.5"><span className="rounded-none border border-idle-border bg-idle-bg px-2 py-0.5 text-xs font-semibold text-text-3">{actionText(entry.action)}</span><span>{entry.summary}</span></div>
             </td>
             <td>
               <HistoryChangeValue entry={entry} />

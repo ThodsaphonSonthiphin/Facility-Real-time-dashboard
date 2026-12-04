@@ -53,8 +53,8 @@ export function AccountsPage() {
                   <>
                     {accountRoleLabel[id]}{' '}
                     <span className={id === role
-                      ? 'inline-flex min-h-5.5 min-w-5.5 items-center justify-center rounded-sm bg-accent-subtle px-1.5 text-xs text-accent'
-                      : 'inline-flex min-h-5.5 min-w-5.5 items-center justify-center rounded-sm bg-idle-bg px-1.5 text-xs text-idle'}>
+                      ? 'inline-flex min-h-5.5 min-w-5.5 items-center justify-center rounded-none bg-accent-subtle px-1.5 text-xs text-accent'
+                      : 'inline-flex min-h-5.5 min-w-5.5 items-center justify-center rounded-none bg-idle-bg px-1.5 text-xs text-idle'}>
                       {counts[id]}
                     </span>
                   </>

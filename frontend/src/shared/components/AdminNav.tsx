@@ -142,7 +142,7 @@ export function AdminNav({
         data-tap=""
         aria-expanded={mobileOpen}
         aria-haspopup="dialog"
-        className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-border-control bg-surface px-3 font-display text-sm font-semibold whitespace-nowrap text-text lg:hidden ${focusRing}`}
+        className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-none border border-border-control bg-surface px-3 font-display text-sm font-semibold whitespace-nowrap text-text lg:hidden ${focusRing}`}
         onClick={() => setMobileOpen(true)}
       >
         <Menu aria-hidden="true" className="size-4" />

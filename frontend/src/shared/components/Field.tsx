@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { Check, TriangleAlert } from 'lucide-react';
 import { Note } from './Note';
-import { inputClass, linkClass, textAreaClass, type InputSize } from './styles';
+import { inputClass, linkClass, selectClass, textAreaClass, type InputSize } from './styles';
 
 interface FieldProps {
   label: ReactNode;
@@ -127,7 +127,7 @@ export function TextInput({ size, className, ...rest }: Sized<InputHTMLAttribute
 }
 
 export function Select({ size, className, ...rest }: Sized<SelectHTMLAttributes<HTMLSelectElement>>) {
-  return <select className={className ? `${inputClass(size)} ${className}` : inputClass(size)} {...rest} />;
+  return <select className={className ? `${selectClass(size)} ${className}` : selectClass(size)} {...rest} />;
 }
 
 export function TextArea({ size, className, ...rest }: Sized<TextareaHTMLAttributes<HTMLTextAreaElement>>) {

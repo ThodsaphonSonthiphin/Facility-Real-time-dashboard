@@ -27,7 +27,7 @@ export function PageLoading({ children = 'กำลังโหลด…', lines
         {children}
       </p>
       {Array.from({ length: lines }, (_, index) => (
-        <div key={index} className={`h-3 rounded-sm bg-skeleton ${barWidths[index % barWidths.length]}`} />
+        <div key={index} className={`h-3 rounded-none bg-skeleton ${barWidths[index % barWidths.length]}`} />
       ))}
     </div>
   );

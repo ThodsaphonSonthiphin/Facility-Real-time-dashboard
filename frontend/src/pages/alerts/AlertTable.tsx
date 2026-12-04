@@ -138,7 +138,7 @@ function AlertRow({ alert, today, noting, onNoting, onNotice }: AlertRowProps) {
         </td>
         <td className="align-top">
           <span
-            className={`inline-flex min-h-6 items-center rounded-sm border px-2 text-xs font-semibold whitespace-nowrap ${
+            className={`inline-flex min-h-6 items-center rounded-none border px-2 text-xs font-semibold whitespace-nowrap ${
               result.refused
                 ? 'border-idle-border bg-idle-bg text-idle'
                 : 'border-overdue-border bg-surface text-overdue'

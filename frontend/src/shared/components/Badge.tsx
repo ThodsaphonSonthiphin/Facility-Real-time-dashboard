@@ -19,7 +19,7 @@ const kinds: Record<BadgeKind, { tone: string; Icon?: LucideIcon }> = {
 };
 
 /**
- * A flag beside a point or a person: 24 px, 4 px corners, 13/600, white with a pale border, so it is told apart from a
+ * A flag beside a point or a person: 24 px, sharp 0 px corners, 13/600, white with a pale border, so it is told apart from a
  * StatusChip (28 px, pale background) even right beside one. The caller gives the words, since ส่งช้า carries its
  * minutes; the icon is decoration (`aria-hidden`).
  */
@@ -27,7 +27,7 @@ export function Badge({ kind, children }: { kind: BadgeKind; children: ReactNode
   const { tone, Icon } = kinds[kind];
   return (
     <span
-      className={`inline-flex min-h-6 items-center gap-1.5 rounded-sm border px-2 text-xs font-semibold whitespace-nowrap ${tone}`}
+      className={`inline-flex min-h-6 items-center gap-1.5 rounded-none border px-2 text-xs font-semibold whitespace-nowrap ${tone}`}
     >
       {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
       {children}
@@ -45,7 +45,7 @@ export function EditedMark() {
       role="img"
       aria-label="แก้โดยแอดมิน"
       title="แก้โดยแอดมิน"
-      className="inline-flex min-h-5 items-center gap-0.5 rounded-sm border border-idle-border bg-idle-bg px-1.5 text-xs font-semibold whitespace-nowrap text-idle"
+      className="inline-flex min-h-5 items-center gap-0.5 rounded-none border border-idle-border bg-idle-bg px-1.5 text-xs font-semibold whitespace-nowrap text-idle"
     >
       <Pencil aria-hidden="true" className="size-3 shrink-0" />
       แก้

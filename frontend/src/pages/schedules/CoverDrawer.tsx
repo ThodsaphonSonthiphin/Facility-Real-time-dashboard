@@ -24,7 +24,7 @@ import { shiftShortLabel } from '../../shared/utils/labels';
 import { formatThaiDate, formatWeekday } from '../../shared/utils/thaiTime';
 
 const tagClass =
-  'inline-flex min-h-6 shrink-0 items-center rounded-sm border px-2 text-xs font-semibold whitespace-nowrap';
+  'inline-flex min-h-6 shrink-0 items-center rounded-none border px-2 text-xs font-semibold whitespace-nowrap';
 const tags = {
   warn: `${tagClass} border-overdue-border bg-surface text-overdue`,
   cover: `${tagClass} border-break-border bg-surface text-break`,

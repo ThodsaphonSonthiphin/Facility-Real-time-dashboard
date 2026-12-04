@@ -10,9 +10,9 @@ export function HistoryChangeValue({ entry }: { entry: AuditEntry }) {
       {changes.map((change, index) => (
         <li key={index} className="flex flex-wrap items-center gap-1.5">
           {change.label && <span className="text-xs text-text-2">{`${change.label}: `}</span>}
-          <span className="rounded-sm bg-rework-bg px-1.5 py-0.5 text-rework line-through">{change.before}</span>
+          <span className="rounded-none bg-rework-bg px-1.5 py-0.5 text-rework line-through">{change.before}</span>
           <span className="text-text-2">{' → '}</span>
-          <span className="rounded-sm bg-passed-bg px-1.5 py-0.5 font-semibold text-passed-strong">{change.after}</span>
+          <span className="rounded-none bg-passed-bg px-1.5 py-0.5 font-semibold text-passed-strong">{change.after}</span>
         </li>
       ))}
     </ul>

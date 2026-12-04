@@ -199,7 +199,7 @@ function EventTime({ event }: { event?: BoardEvent }) {
           role="img"
           aria-label={`ไกลป้าย ${event.distanceM ?? '?'} ม.`}
           title={`ไกลป้าย ${event.distanceM ?? '?'} ม.`}
-          className="inline-flex min-h-5 items-center gap-0.5 rounded-sm border border-overdue-border bg-surface px-1.5 text-xs font-semibold text-overdue"
+          className="inline-flex min-h-5 items-center gap-0.5 rounded-none border border-overdue-border bg-surface px-1.5 text-xs font-semibold text-overdue"
         >
           <MapPin aria-hidden="true" className="size-3 shrink-0" />
           {`${event.distanceM ?? '?'} ม.`}

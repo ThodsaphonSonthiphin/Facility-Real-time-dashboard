@@ -57,7 +57,7 @@ export function CandidateChoices({
               <span className="flex w-full items-center justify-between gap-2">
                 <strong>{candidate.displayName}</strong>
                 {candidate.id === best ? (
-                  <span className="inline-flex min-h-5.5 items-center rounded-sm bg-accent-subtle px-2 text-xs font-semibold text-accent-hover">
+                  <span className="inline-flex min-h-5.5 items-center rounded-none bg-accent-subtle px-2 text-xs font-semibold text-accent-hover">
                     เหมาะที่สุด
                   </span>
                 ) : (

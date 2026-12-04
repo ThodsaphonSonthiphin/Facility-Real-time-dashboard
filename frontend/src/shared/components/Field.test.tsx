@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ErrorSummary, Field, TextInput } from './Field';
+import { ErrorSummary, Field, Select, TextInput } from './Field';
 
 describe('Field (Enterprise Light, #122)', () => {
   it('marks a wrong answer and reads its message after the help line', () => {
@@ -46,5 +46,20 @@ describe('Field (Enterprise Light, #122)', () => {
 
     const input = screen.getByLabelText('รหัสพื้นที่');
     expect(input).toHaveAccessibleDescription('รหัสนี้ถูกใช้แล้ว ตัวอักษรภาษาอังกฤษ');
+  });
+
+  it('renders Select with the Showroom Minimal customizable select class and error bindings', () => {
+    render(
+      <Field label="ตึก" error="กรุณาเลือกตึก">
+        <Select size="desk" defaultValue="">
+          <option value="">เลือกตึก</option>
+          <option value="1">A ตึก A</option>
+        </Select>
+      </Field>,
+    );
+
+    const select = screen.getByLabelText('ตึก');
+    expect(select).toHaveClass('showroom-select', 'rounded-none', 'min-h-9');
+    expect(select).toHaveAttribute('aria-invalid', 'true');
   });
 });

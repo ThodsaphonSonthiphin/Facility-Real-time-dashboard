@@ -139,8 +139,8 @@ function ShiftWindows({ shift, windows, disabled, onAdd, onRemove, onEdit }: Shi
   return (
     <FieldGroup legend={<>{label} <span aria-hidden="true" className="text-sm font-normal text-text-2">{shift === 'Day' ? '07:00–19:00' : '19:00–07:00'}</span></>} disabled={disabled}>
       <div aria-hidden="true" className="flex flex-col gap-1">
-        <div className="relative h-6 overflow-hidden rounded-sm border border-border bg-idle-bg">
-          {timeline.map((block, index) => <span key={index} style={block} className="absolute inset-y-1 rounded-sm bg-idle" />)}
+        <div className="relative h-6 overflow-hidden rounded-none border border-border bg-idle-bg">
+          {timeline.map((block, index) => <span key={index} style={block} className="absolute inset-y-1 rounded-none bg-idle" />)}
         </div>
         <div className="flex justify-between text-xs tabular-nums text-text-2">{ticks.map((tick) => <span key={tick}>{tick}</span>)}</div>
       </div>

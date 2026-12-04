@@ -4,7 +4,7 @@ import { useAppSelector } from '../../../store/hooks';
 import { focusRing } from '../styles';
 
 const itemBase =
-  `flex min-h-12 flex-1 items-center justify-center gap-2 rounded-sm px-3 font-display text-sm whitespace-nowrap no-underline transition-colors duration-150 sm:min-h-9 sm:flex-none ${focusRing}`;
+  `flex min-h-12 flex-1 items-center justify-center gap-2 rounded-none px-3 font-display text-sm whitespace-nowrap no-underline transition-colors duration-150 sm:min-h-9 sm:flex-none ${focusRing}`;
 const itemActive = 'bg-surface-2 font-semibold text-text';
 const itemIdle = 'font-medium text-text-2 hover:bg-bg hover:text-text';
 

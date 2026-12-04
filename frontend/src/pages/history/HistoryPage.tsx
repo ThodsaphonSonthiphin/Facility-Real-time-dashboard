@@ -16,7 +16,7 @@ export function HistoryPage() {
       <AdminPageHeader
         title="ประวัติการแก้ไขของแอดมิน"
         badge={
-          <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-idle-bg px-2 py-0.5 text-xs font-semibold text-idle">
+          <span className="inline-flex items-center gap-1 rounded-none border border-border bg-idle-bg px-2 py-0.5 text-xs font-semibold text-idle">
             <Eye aria-hidden="true" className="size-4" />อ่านอย่างเดียว
           </span>
         }

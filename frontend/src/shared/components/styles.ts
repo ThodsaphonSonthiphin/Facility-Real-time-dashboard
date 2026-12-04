@@ -96,9 +96,14 @@ const inputSizes: Record<InputSize, string> = {
   code: 'min-h-14 px-4 text-[22px] tabular-nums tracking-wider',
 };
 
-/** A text input's or a select's classes. */
+/** A text input's classes. */
 export function inputClass(size: InputSize = 'phone'): string {
   return `${inputBase} ${inputSizes[size]}`;
+}
+
+/** A Showroom Minimal select's classes: extends `inputClass` with custom trigger and top-layer picker styling. */
+export function selectClass(size: InputSize = 'phone'): string {
+  return `showroom-select ${inputClass(size)}`;
 }
 
 const textAreaSizes: Record<InputSize, string> = {
