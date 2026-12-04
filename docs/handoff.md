@@ -1,6 +1,25 @@
 # Handoff: current status and next steps
 
-Updated 2026-11-25 (Asia/Bangkok). Read this first every session and update it after every task (owner's rule). This repository is public; keep secrets and real personnel data outside it.
+Updated 2026-12-04 (Asia/Bangkok). Read this first every session and update it after every task (owner's rule). This repository is public; keep secrets and real personnel data outside it.
+
+## Award-winning UI/UX & Thai Typography research + 3 HTML mockup options (`master`, 2026-12-04, Asia/Bangkok)
+
+Completed primary-source UI/UX award & Thai operational typography research and delivered 3 standalone interactive HTML mockups for owner selection (no application code, `index.css`, or `MASTER.md` modified pending owner approval):
+
+- **Research & redesign blueprint:** Created [docs/design/award-uiux-and-typography-research.md](design/award-uiux-and-typography-research.md) synthesizing primary sources from Apple Design Awards, UX Design Awards, iF Design Award, Red Dot, Webby Awards, Awwwards, Linear, Stripe, Shopify Polaris, GOV.UK, Vercel Geist, Atlassian, IBM Plex, Cadson Demak (`Anuphan`), Google Noto, and LINE Seed, mapped directly against `MASTER.md`, `index.css`, `facility-0072`, `facility-0087`, and current React components (`CoveragePanel`, `AppLayout`, `Boxes`, `AreaResults`, `NextJob`, `MyWorkPage`, `CheckInPage`, `MyBuildingPage`, `ScheduleContextBar`, `PrintSignsPage`).
+- **3 interactive HTML mockup options (Admin Desktop, Supervisor, Cleaner Mobile, Typography + D5 print preview, cross-linked):**
+  - [docs/design/mockup-option-1-linear-calm.html](design/mockup-option-1-linear-calm.html) — **Option 1: Calm Operational Precision** (Linear + Atlassian reference, `IBM Plex Sans Thai Looped` primary recommendation).
+  - [docs/design/mockup-option-2-polaris-protool.html](design/mockup-option-2-polaris-protool.html) — **Option 2: Structured Pro-Tool Workspace** (Shopify Polaris + Stripe reference, `Anuphan` Variable loopless alternative, Divided Metric Strip & integrated IndexTable).
+  - [docs/design/mockup-option-3-field-clarity.html](design/mockup-option-3-field-clarity.html) — **Option 3: High-Clarity Field-First** (GOV.UK + Apple Inclusivity reference, `Noto Sans Thai Looped` with live toggle to compare against current 0 kB `system-ui`, Action-First Queue & high-contrast status rails).
+  - [docs/design/mockup-option-4-showroom-minimal.html](design/mockup-option-4-showroom-minimal.html) — **Option 4: Showroom Minimal** (adapted directly from the user's Figma file `wYcoUKyqsUdah0qzKhAy5X` node `15:2` `03 - Showroom Minimal (Final)` — tri-font `Anuphan` + `IBM Plex Sans Thai Looped` + `JetBrains Mono`, `#FAFAFA`/`#FFFFFF`/`#E4E4E7` Swiss hairlines, `#09090B` ink + `#EA580C` Signal Orange, covering Admin Overview + Area Ledger, Supervisor Desk, Cleaner Mobile with step tracker, Split Editorial Login, and Typography/D5 print preview).
+- **Verification (directly observed):**
+  - `python3 .agents/skills/unslop-ui/scripts/devibe_scan.py` on all 4 HTML mockup files: **0 findings, vibe score 0 (0 high, 0 medium, 0 low)** on every file.
+  - Zero emojis across all 5 created files; 100% synthetic data per ADR 0056.
+- **Pending owner decision:** Select Option 1, Option 2, Option 3, Option 4 (or hybrid) and approve ADR amendments (`facility-0072` if adopting self-hosted web fonts, `facility-0087` + `MASTER.md` for surface/accent/elevation/layout updates) before touching `frontend/`.
+- **Owner selection, ADRs, Spec & Implementation Plan completed (`2026-12-04`):** Owner selected **Option 4: Showroom Minimal** and completed `/grill-then-plan`:
+  - **ADRs recorded:** [facility-0242](adr/facility-0242-showroom-minimal-ink-and-signal-orange-palette.md) (Ink `#09090B` + Signal Orange `#EA580C`/`#C2410C`), [facility-0243](adr/facility-0243-admin-sidebar-retained-in-showroom-minimal.md) (retain 240 px 3-group Admin sidebar + mobile Drawer), [facility-0244](adr/facility-0244-self-hosted-tri-font-showroom-system.md) (self-hosted `@fontsource` `Anuphan` + `IBM Plex Sans Thai Looped` + `JetBrains Mono`), [facility-0245](adr/facility-0245-showroom-status-dots-urgent-solid-and-sharp-corners.md) (dot `StatusChip` in tables, solid `0px` chip on urgent mobile, `0px` sharp corners), and [facility-0246](adr/facility-0246-showroom-page-level-redesign-scope.md) (all 4 page-level upgrades + D5 print preserved).
+  - **Approved Design Spec:** [docs/superpowers/specs/2026-12-04-showroom-minimal-redesign-design.md](superpowers/specs/2026-12-04-showroom-minimal-redesign-design.md).
+  - **Implementation Plan (7 tasks):** [docs/superpowers/plans/2026-12-04-showroom-minimal-redesign.md](superpowers/plans/2026-12-04-showroom-minimal-redesign.md) — ready to execute via `sp-subagent-driven-development` or `sp-executing-plans` once owner picks execution mode.
 
 ## Scrutinize Batch 4 scheduling, sync, locking, retention & minor fixes (`master`, 2026-11-25, Asia/Bangkok)
 

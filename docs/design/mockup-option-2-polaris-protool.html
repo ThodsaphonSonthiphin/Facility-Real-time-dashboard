@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option 2: Structured Pro-Tool Workspace — Anuphan (Cadson Demak)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Anuphan', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Polaris / Stripe Pro-Tool Light Palette */
+      --color-shell: #eff2f6;
+      --color-surface: #ffffff;
+      --color-surface-subdued: #f7f9fb;
+      --color-row-hover: #f3f6fa;
+      --color-skeleton: #e4e9f0;
+
+      --color-text: #1b2432;
+      --color-text-2: #5b6678;
+      --color-text-3: #334155;
+      --color-border: #d8dee6;
+      --color-border-subtle: #e6ebf1;
+      --color-border-control: #7d8898;
+
+      --color-accent: #1e4e9c;       /* 7.9:1 on white */
+      --color-accent-hover: #173e7d;
+      --color-accent-subtle: #ebf2fc;
+      --color-on-accent: #ffffff;
+
+      --color-rework: #b42318;
+      --color-rework-bg: #fef3f2;
+      --color-rework-border: #f6c9c4;
+      --color-rework-strong: #912018;
+
+      --color-overdue: #b45309;
+      --color-overdue-bg: #fef6ec;
+      --color-overdue-border: #f5d6b0;
+      --color-overdue-strong: #8a3f06;
+
+      --color-pending: #0b6e8a;
+      --color-pending-bg: #ebf6fa;
+      --color-pending-border: #b4dce8;
+
+      --color-passed: #16803c;
+      --color-passed-bg: #edf7f0;
+      --color-passed-border: #b9dfc6;
+
+      --color-idle: #5b6474;
+      --color-idle-bg: #f2f4f7;
+      --color-idle-border: #d8dee6;
+
+      --color-break: #6941c6;
+      --color-break-bg: #f4f1fb;
+      --color-break-border: #d9cff2;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 10px;
+
+      --shadow-sheet: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 1px rgb(16 24 40 / 0.03);
+      --shadow-raised: 0 4px 12px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.05);
+      --shadow-bottom-bar: 0 -2px 8px rgb(16 24 40 / 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      background: var(--color-shell);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      text-align: start;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mixed-script {
+      font-size-adjust: from-font;
+    }
+
+    @supports not (font-size-adjust: from-font) {
+      .mixed-script {
+        line-height: 1.55;
+      }
+      .mixed-script .mono {
+        font-size: 0.8125rem;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, h4, th {
+      text-wrap: balance;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    p {
+      text-wrap: pretty;
+      margin: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Showcase Control Bar */
+    .showcase-bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--color-surface);
+      border-block-end: 1px solid var(--color-border);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .showcase-inner {
+      max-inline-size: 86rem;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .showcase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .option-tag {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 1.75rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .showcase-name { font-size: 1rem; font-weight: 700; }
+    .showcase-meta { font-size: 0.8125rem; color: var(--color-text-2); }
+
+    .option-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+    }
+
+    .option-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.25rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-3);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .option-link:hover {
+      background: var(--color-surface-subdued);
+      border-color: var(--color-border-control);
+    }
+
+    .option-link[aria-current="page"] {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    /* Tabs */
+    .view-tabs-bar {
+      background: var(--color-surface);
+      border-block-end: 1px solid var(--color-border);
+      padding-inline: 1.25rem;
+    }
+
+    .view-tabs-inner { max-inline-size: 86rem; margin-inline: auto; }
+
+    [role="tablist"] {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.25rem;
+    }
+
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding: 0.5rem 0.875rem;
+      border: 0;
+      background: transparent;
+      color: var(--color-text-2);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [role="tab"]:hover { color: var(--color-text); }
+    [role="tab"]:focus-visible { outline-offset: -3px; }
+    [role="tab"][aria-selected="true"] { color: var(--color-accent); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--color-accent);
+    }
+
+    .stage {
+      max-inline-size: 86rem;
+      margin-inline: auto;
+      padding: 1.25rem;
+    }
+
+    .panel-inner {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    /* Sheet primitive (Polaris elevated crisp container) */
+    .sheet {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .brief-strip {
+      padding: 0.875rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.75rem 1.25rem;
+    }
+
+    .brief-label { font-size: 0.8125rem; font-weight: 600; color: var(--color-text-2); }
+    .brief-value { font-size: 0.875rem; color: var(--color-text); margin-block-start: 0.125rem; }
+
+    /* Polaris App Shell: Top Utility Chrome + Seamless Shell Sidebar + Elevated Sheets */
+    .polaris-shell {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--color-shell);
+    }
+
+    .polaris-topbar {
+      background: var(--color-surface);
+      border-block-end: 1px solid var(--color-border);
+      padding: 0.625rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: var(--radius-md);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      flex: none;
+    }
+
+    .topbar-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 16rem;
+      min-block-size: 2.25rem;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-subdued);
+      color: var(--color-text-2);
+      font-size: 0.8125rem;
+    }
+
+    .polaris-body {
+      display: grid;
+      grid-template-columns: 14.5rem minmax(0, 1fr);
+    }
+
+    @media (max-width: 960px) {
+      .polaris-body { grid-template-columns: 1fr; }
+    }
+
+    /* Seamless Shell Sidebar: sits directly on shell background, active item becomes elevated white pill */
+    .polaris-nav {
+      padding: 0.875rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text-2);
+      padding: 0.25rem 0.625rem;
+    }
+
+    .nav-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.125rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-block-size: 2.5rem;
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--radius-md);
+      color: var(--color-text-3);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: rgb(255 255 255 / 0.65);
+      color: var(--color-text);
+    }
+
+    .nav-link.active {
+      background: var(--color-surface);
+      color: var(--color-accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sheet);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .alert-slot {
+      inline-size: 3rem;
+      display: inline-flex;
+      justify-content: flex-end;
+      flex: none;
+    }
+
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.5rem;
+      min-block-size: 1.375rem;
+      padding: 0 0.375rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-rework);
+      color: var(--color-on-accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .polaris-main {
+      padding: 1.25rem 1.5rem 1.5rem 0.75rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    @media (max-width: 960px) {
+      .polaris-main { padding: 1rem; }
+    }
+
+    /* Divided Metric Strip (Stripe / Polaris unified summary sheet — zero nested card clutter) */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    @media (max-width: 780px) {
+      .metric-strip { grid-template-columns: 1fr; }
+    }
+
+    .metric-col {
+      padding: 1.125rem 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .metric-col + .metric-col {
+      border-inline-start: 1px solid var(--color-border-subtle);
+    }
+
+    @media (max-width: 780px) {
+      .metric-col + .metric-col {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--color-border-subtle);
+      }
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .metric-kicker {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text-2);
+    }
+
+    .metric-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 0.625rem;
+    }
+
+    .metric-val {
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+
+    .metric-sub {
+      font-size: 0.875rem;
+      color: var(--color-text-2);
+      font-weight: 500;
+    }
+
+    .meter-track {
+      block-size: 0.375rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-skeleton);
+      overflow: hidden;
+    }
+
+    .meter-fill { block-size: 100%; border-radius: var(--radius-sm); }
+    .meter-fill.passed { background: var(--color-passed); }
+    .meter-fill.pending { background: var(--color-pending); }
+    .meter-fill.overdue { background: var(--color-overdue); }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      min-block-size: 2.25rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-control);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--color-surface-subdued); }
+
+    .btn-primary {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+    }
+
+    .btn-link {
+      border: 0;
+      background: transparent;
+      color: var(--color-accent);
+      padding-inline: 0;
+      font-weight: 600;
+    }
+
+    .btn-link:hover { text-decoration: underline; background: transparent; }
+
+    .control {
+      min-block-size: 2.25rem;
+      padding: 0.375rem 0.625rem;
+      border: 1px solid var(--color-border-control);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 0.125rem;
+      background: var(--color-shell);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    .segmented button {
+      min-block-size: 2rem;
+      padding: 0.25rem 0.75rem;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-text-2);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--color-surface);
+      color: var(--color-accent);
+      box-shadow: var(--shadow-sheet);
+    }
+
+    /* Integrated Polaris IndexTable Sheet (Filters fused with Table) */
+    .index-sheet-head {
+      padding: 0.875rem 1.125rem;
+      border-block-end: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .filter-pill {
+      min-block-size: 2rem;
+      padding: 0.25rem 0.625rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text-3);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--color-accent-subtle);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3125rem;
+      min-block-size: 1.625rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chip-rework { color: var(--color-rework); background: var(--color-rework-bg); border-color: var(--color-rework-border); }
+    .chip-rework-solid { color: var(--color-on-accent); background: var(--color-rework); border-color: var(--color-rework); }
+    .chip-overdue { color: var(--color-overdue); background: var(--color-overdue-bg); border-color: var(--color-overdue-border); }
+    .chip-pending { color: var(--color-pending); background: var(--color-pending-bg); border-color: var(--color-pending-border); }
+    .chip-passed { color: var(--color-passed); background: var(--color-passed-bg); border-color: var(--color-passed-border); }
+    .chip-idle { color: var(--color-idle); background: var(--color-idle-bg); border-color: var(--color-idle-border); }
+    .chip-break { color: var(--color-break); background: var(--color-break-bg); border-color: var(--color-break-border); }
+
+    /* Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: 24rem;
+      container-type: inline-size;
+    }
+
+    table.data-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.875rem;
+    }
+
+    table.data-table caption {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.data-table thead th {
+      background: var(--color-surface-subdued);
+      color: var(--color-text-2);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: start;
+      padding: 0.625rem 1rem;
+      border-block-end: 1px solid var(--color-border-subtle);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody th,
+    table.data-table tbody td {
+      padding: 0.6875rem 1rem;
+      border-block-end: 1px solid var(--color-border-subtle);
+      background: var(--color-surface);
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr:last-child th,
+    table.data-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    table.data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      text-align: start;
+      font-weight: 600;
+      box-shadow: 1px 0 0 var(--color-border-subtle);
+    }
+
+    table.data-table tbody tr:hover th,
+    table.data-table tbody tr:hover td {
+      background: var(--color-row-hover);
+    }
+
+    .code-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.0625rem 0.375rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-subdued);
+      border: 1px solid var(--color-border-subtle);
+      color: var(--color-text-2);
+      font-size: 0.8125rem;
+      margin-inline-end: 0.5rem;
+    }
+
+    .num-col { text-align: end; white-space: nowrap; }
+
+    @container (width < 600px) {
+      table.data-table, table.data-table thead, table.data-table tbody,
+      table.data-table tr, table.data-table th, table.data-table td {
+        display: block;
+      }
+      table.data-table thead { display: none; }
+      table.data-table tbody tr {
+        margin: 0.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      table.data-table tbody th {
+        position: static;
+        background: var(--color-surface-subdued);
+        box-shadow: none;
+      }
+      table.data-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      table.data-table tbody td::before {
+        content: attr(data-label);
+        color: var(--color-text-2);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+    }
+
+    /* Two-col insights */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .sheet-pad { padding: 1rem 1.25rem; }
+
+    /* Supervisor Sticky Pro-Tool Bar */
+    .sup-floating-bar {
+      position: sticky;
+      inset-block-end: 0.75rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-raised);
+      padding: 0.875rem 1.125rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .filter-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .filter-tiles { grid-template-columns: 1fr; }
+    }
+
+    .filter-tile {
+      text-align: start;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sheet);
+      cursor: pointer;
+      display: grid;
+      gap: 0.25rem;
+      font-family: inherit;
+    }
+
+    .filter-tile[aria-pressed="true"] {
+      border: 2px solid var(--color-accent);
+      background: var(--color-accent-subtle);
+    }
+
+    /* Mobile Cleaner */
+    .phones-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-frame {
+      inline-size: min(100%, 23.4375rem);
+      background: var(--color-shell);
+      border: 1px solid var(--color-border-control);
+      border-radius: 1rem;
+      overflow: hidden;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-topbar {
+      background: var(--color-surface);
+      border-block-end: 1px solid var(--color-border);
+      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .phone-body {
+      padding: 1rem;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .phone-bottom-bar {
+      background: var(--color-surface);
+      border-block-start: 1px solid var(--color-border);
+      box-shadow: var(--shadow-bottom-bar);
+      padding: 0.875rem 1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .btn-phone-main {
+      min-block-size: 3.5rem;
+      inline-size: 100%;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .btn-phone-sec {
+      min-block-size: 3rem;
+      inline-size: 100%;
+      font-size: 1rem;
+    }
+
+    .phone-nav {
+      background: var(--color-surface);
+      border-block-start: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .phone-nav-btn {
+      min-block-size: 3.5rem;
+      padding: 0.5rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.125rem;
+      color: var(--color-text-2);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .phone-nav-btn.active { color: var(--color-accent); }
+
+    .glyph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 0.75rem;
+      margin-block-start: 0.75rem;
+    }
+
+    .glyph-box {
+      padding: 0.75rem;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-subdued);
+    }
+
+    .d5-preview-bg {
+      background: var(--color-skeleton);
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      display: grid;
+      place-items: center;
+    }
+
+    .d5-card {
+      background: #ffffff;
+      color: #000000;
+      border: 1px dashed #9aa3a4;
+      box-shadow: var(--shadow-raised);
+      inline-size: min(100%, 16rem);
+      padding: 1rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .qr-placeholder {
+      inline-size: 6.5rem;
+      block-size: 6.5rem;
+      border: 3px solid #000000;
+      background:
+        repeating-linear-gradient(90deg, #000 0 6px, #fff 6px 12px) 12px 12px / 24px 24px no-repeat,
+        repeating-linear-gradient(0deg, #000 0 6px, #fff 6px 12px) 64px 12px / 24px 24px no-repeat,
+        repeating-linear-gradient(90deg, #000 0 6px, #fff 6px 12px) 12px 64px / 24px 24px no-repeat,
+        #fff;
+    }
+
+    .icon { inline-size: 1rem; block-size: 1rem; flex: none; }
+    .icon-phone { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+  </style>
+</head>
+<body>
+  <header class="showcase-bar">
+    <div class="showcase-inner">
+      <div class="showcase-title-group">
+        <span class="option-tag">Option 2 (ทางเลือกไม่มีหัวสมัยใหม่)</span>
+        <span class="showcase-name">Structured Pro-Tool Workspace</span>
+        <span class="showcase-meta">อ้างอิง Shopify Polaris + Stripe · ฟอนต์ Anuphan Variable (ไม่มีหัว)</span>
+      </div>
+      <nav class="option-switcher" aria-label="สลับดูรูปแบบ Mockup">
+        <a class="option-link" href="mockup-option-1-linear-calm.html">Option 1: Linear Calm</a>
+        <a class="option-link" href="mockup-option-2-polaris-protool.html" aria-current="page">Option 2: Polaris Pro-Tool</a>
+        <a class="option-link" href="mockup-option-3-field-clarity.html">Option 3: Field Clarity</a>
+        <a class="option-link" href="mockup-option-4-showroom-minimal.html">Option 4: Showroom Minimal</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="view-tabs-bar">
+    <div class="view-tabs-inner">
+      <div role="tablist" aria-label="เลือกดูพื้นผิวของระบบ">
+        <button type="button" role="tab" id="tab-admin" aria-selected="true">Admin Desktop (Workbench + IndexTable)</button>
+        <button type="button" role="tab" id="tab-supervisor" aria-selected="false">Supervisor (ตึกของฉัน + Sticky Action Bar)</button>
+        <button type="button" role="tab" id="tab-cleaner" aria-selected="false">Cleaner มือถือ (งานของฉัน + ลงเวลา)</button>
+        <button type="button" role="tab" id="tab-type" aria-selected="false">ทดสอบฟอนต์ Anuphan + ป้าย D5</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="stage">
+    <!-- TAB 1: ADMIN -->
+    <section role="tabpanel" id="panel-admin" aria-labelledby="tab-admin">
+      <div class="panel-inner mixed-script">
+        <div class="sheet brief-strip">
+          <div>
+            <div class="brief-label">แนวคิดหลัก (Polaris Pro-Tool)</div>
+            <div class="brief-value">แถบเครื่องมือบน + Sidebar กลืนพื้น Shell (#EFF2F6) ให้แผ่นงานสีขาว (Elevated Sheets) โดดเด่นชัดเจน</div>
+          </div>
+          <div>
+            <div class="brief-label">ลดกรอบซ้อนทับ</div>
+            <div class="brief-value">รวมสรุปกะ 3 ตัวเลขเป็น Divided Metric Strip แผ่นเดียว และผสานตัวกรองเข้ากับหัวตาราง (IndexTable)</div>
+          </div>
+          <div>
+            <div class="brief-label">ฟอนต์ที่เลือก</div>
+            <div class="brief-value">Anuphan (Cadson Demak, Variable 100–700) ไม่มีหัว สัดส่วนเข้ากับ IBM Plex ทันสมัยและกะทัดรัดในตาราง</div>
+          </div>
+        </div>
+
+        <div class="polaris-shell">
+          <div class="polaris-topbar">
+            <div class="topbar-left">
+              <span class="brand-badge" aria-hidden="true">
+                <svg class="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              </span>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9375rem;">ระบบจัดการความสะอาด</div>
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">ภาพรวมหน้างาน · กะเช้า 4 ธ.ค. 2569</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <div class="topbar-search">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>ค้นหาพื้นที่ รหัส หรือชื่อพนักงาน...</span>
+              </div>
+              <div class="segmented" role="group" aria-label="เลือกกะทำงาน">
+                <button type="button" aria-pressed="true">กะเช้า</button>
+                <button type="button" aria-pressed="false">กะดึก</button>
+              </div>
+              <button type="button" class="btn">รีเฟรช</button>
+            </div>
+          </div>
+
+          <div class="polaris-body">
+            <aside class="polaris-nav" aria-label="เมนูผู้ดูแลระบบ">
+              <div>
+                <div class="nav-section-title">หน้างานวันนี้</div>
+                <ul class="nav-ul">
+                  <li>
+                    <a class="nav-link active" href="#overview" aria-current="page">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        <span>ภาพรวม</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#status">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>สถานะจุด</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#attendance">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>การเข้างาน</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#alerts" aria-label="รายการที่ขึ้นเตือน 14 รายการ">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        <span>รายการที่ขึ้นเตือน</span>
+                      </span>
+                      <span class="alert-slot"><span class="alert-pill tabular">14</span></span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="nav-section-title">ตารางและรายงาน</div>
+                <ul class="nav-ul">
+                  <li>
+                    <a class="nav-link" href="#schedules">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                        <span>ตารางงาน</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#summary">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span>สรุปการตรวจ</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#export">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        <span>ส่งออก Excel</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="nav-section-title">ตั้งค่าระบบ</div>
+                <ul class="nav-ul">
+                  <li>
+                    <a class="nav-link" href="#areas">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        <span>พื้นที่และป้าย</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-link" href="#print">
+                      <span class="nav-left">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                        <span>พิมพ์ป้าย</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+
+            <div class="polaris-main">
+              <!-- Unified Divided Metric Strip -->
+              <section class="sheet metric-strip" aria-label="สรุปผลของกะ">
+                <div class="metric-col">
+                  <div class="metric-head">
+                    <span class="metric-kicker">เข้าพื้นที่ครบ</span>
+                    <span class="chip chip-passed">ขาด 4 พื้นที่</span>
+                  </div>
+                  <div class="metric-figure">
+                    <span class="metric-val tabular">94%</span>
+                    <span class="metric-sub tabular">68 / 72 พื้นที่</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill passed" style="inline-size: 94%;"></div></div>
+                </div>
+
+                <div class="metric-col">
+                  <div class="metric-head">
+                    <span class="metric-kicker">ส่งงานถึงรอบแล้ว</span>
+                    <span class="chip chip-overdue">เลยเวลา 18</span>
+                  </div>
+                  <div class="metric-figure">
+                    <span class="metric-val tabular">81%</span>
+                    <span class="metric-sub tabular">214 / 264 รอบ</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill pending" style="inline-size: 81%;"></div></div>
+                </div>
+
+                <div class="metric-col">
+                  <div class="metric-head">
+                    <span class="metric-kicker">หัวหน้าตรวจผ่าน</span>
+                    <span class="chip chip-pending">รอตรวจ 54</span>
+                  </div>
+                  <div class="metric-figure">
+                    <span class="metric-val tabular">72%</span>
+                    <span class="metric-sub tabular">154 / 214 รอบ</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill overdue" style="inline-size: 72%;"></div></div>
+                </div>
+              </section>
+
+              <!-- Split Comparison Row -->
+              <div class="split-grid">
+                <section class="sheet sheet-pad" aria-labelledby="o2-bldg">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-block-end: 0.75rem;">
+                    <h2 id="o2-bldg" style="font-size: 0.9375rem; font-weight: 700;">เทียบความคืบหน้ารายอาคาร</h2>
+                    <span style="font-size: 0.8125rem; color: var(--color-text-2);">เรียงจากต่ำไปสูง</span>
+                  </div>
+                  <div style="display: grid; gap: 0.625rem;">
+                    <div>
+                      <div style="display: flex; justify-content: space-between; margin-block-end: 0.25rem;">
+                        <span style="font-weight: 600;">อาคารเรียนรวม B</span>
+                        <span class="tabular" style="font-weight: 700; color: var(--color-overdue);">68% · 41/60</span>
+                      </div>
+                      <div class="meter-track"><div class="meter-fill overdue" style="inline-size: 68%;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; margin-block-end: 0.25rem;">
+                        <span style="font-weight: 600;">อาคารอำนวยการ A</span>
+                        <span class="tabular" style="font-weight: 700; color: var(--color-pending);">85% · 51/60</span>
+                      </div>
+                      <div class="meter-track"><div class="meter-fill pending" style="inline-size: 85%;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; margin-block-end: 0.25rem;">
+                        <span style="font-weight: 600;">อาคารปฏิบัติการ C</span>
+                        <span class="tabular" style="font-weight: 700; color: var(--color-passed);">96% · 46/48</span>
+                      </div>
+                      <div class="meter-track"><div class="meter-fill passed" style="inline-size: 96%;"></div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="sheet sheet-pad" aria-labelledby="o2-queue">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-block-end: 0.75rem;">
+                    <h2 id="o2-queue" style="font-size: 0.9375rem; font-weight: 700;">งานค้างที่ต้องติดตาม</h2>
+                    <a class="btn-link" href="#alerts" style="font-size: 0.8125rem;">เปิดรายการเตือนทั้งหมด</a>
+                  </div>
+                  <div style="display: grid; gap: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.625rem; background: var(--color-surface-subdued); border-radius: var(--radius-md);">
+                      <span class="chip chip-rework">ต้องแก้ไข</span>
+                      <span class="tabular" style="font-weight: 700;">6 รอบ (4 พื้นที่)</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.625rem; background: var(--color-surface-subdued); border-radius: var(--radius-md);">
+                      <span class="chip chip-overdue">ยังไม่มีคน / เลยเวลา</span>
+                      <span class="tabular" style="font-weight: 700;">4 พื้นที่ · 18 รอบ</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.625rem; background: var(--color-surface-subdued); border-radius: var(--radius-md);">
+                      <span class="chip chip-pending">รอหัวหน้าตรวจ</span>
+                      <span class="tabular" style="font-weight: 700;">54 รอบ</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Integrated IndexTable Sheet -->
+              <section class="sheet" aria-labelledby="o2-table-heading">
+                <div class="index-sheet-head">
+                  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <h2 id="o2-table-heading" style="font-size: 0.9375rem; font-weight: 700;">ผลรายพื้นที่ (72 พื้นที่)</h2>
+                    <div class="filter-pills" role="group" aria-label="กรองด่วน">
+                      <button type="button" class="filter-pill" aria-pressed="true">ทั้งหมด</button>
+                      <button type="button" class="filter-pill" aria-pressed="false">มีปัญหา (10)</button>
+                      <button type="button" class="filter-pill" aria-pressed="false">ยังไม่มีคน (4)</button>
+                      <button type="button" class="filter-pill" aria-pressed="false">รอตรวจ (54)</button>
+                    </div>
+                  </div>
+                  <select class="control" aria-label="เลือกอาคาร">
+                    <option>ทุกอาคาร</option>
+                    <option>อาคารเรียนรวม B</option>
+                    <option>อาคารอำนวยการ A</option>
+                  </select>
+                </div>
+
+                <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="o2-table-heading">
+                  <table class="data-table">
+                    <caption>ตารางผลรายพื้นที่แบบ IndexTable</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">พื้นที่</th>
+                        <th scope="col">อาคาร</th>
+                        <th scope="col">สถานะเข้างาน</th>
+                        <th scope="col">ผู้รับผิดชอบ</th>
+                        <th scope="col" class="num-col">ส่งแล้ว</th>
+                        <th scope="col">สถานะงานล่าสุด</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><span class="mono code-tag">B-04</span>ห้องน้ำชาย-หญิง ชั้น 2</th>
+                        <td data-label="อาคาร">อาคารเรียนรวม B</td>
+                        <td data-label="สถานะเข้างาน"><span class="chip chip-passed">ทำงานอยู่ · 07:02</span></td>
+                        <td data-label="ผู้รับผิดชอบ">สมหญิง ใจดี</td>
+                        <td data-label="ส่งแล้ว" class="num-col tabular">3 / 5</td>
+                        <td data-label="สถานะงานล่าสุด"><span class="chip chip-rework">ต้องแก้ไข (1)</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><span class="mono code-tag">B-09</span>โถงทางเดินและบันไดหนีไฟ</th>
+                        <td data-label="อาคาร">อาคารเรียนรวม B</td>
+                        <td data-label="สถานะเข้างาน"><span class="chip chip-overdue">ยังไม่มีคน</span></td>
+                        <td data-label="ผู้รับผิดชอบ" style="color: var(--color-text-2);">รอจัดคนแทน</td>
+                        <td data-label="ส่งแล้ว" class="num-col tabular">0 / 4</td>
+                        <td data-label="สถานะงานล่าสุด"><span class="chip chip-overdue">เลยเวลา (2)</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><span class="mono code-tag">A-01</span>โถงต้อนรับและห้องประชุมใหญ่</th>
+                        <td data-label="อาคาร">อาคารอำนวยการ A</td>
+                        <td data-label="สถานะเข้างาน"><span class="chip chip-pending">มีคนทำแทน</span></td>
+                        <td data-label="ผู้รับผิดชอบ">วิไล รักสะอาด</td>
+                        <td data-label="ส่งแล้ว" class="num-col tabular">4 / 4</td>
+                        <td data-label="สถานะงานล่าสุด"><span class="chip chip-pending">รอตรวจ (2)</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><span class="mono code-tag">C-02</span>ห้องปฏิบัติการและทางเชื่อมชั้น 3</th>
+                        <td data-label="อาคาร">อาคารปฏิบัติการ C</td>
+                        <td data-label="สถานะเข้างาน"><span class="chip chip-break">พักเที่ยง · 11:05</span></td>
+                        <td data-label="ผู้รับผิดชอบ">ประนอม สุขใจ</td>
+                        <td data-label="ส่งแล้ว" class="num-col tabular">4 / 4</td>
+                        <td data-label="สถานะงานล่าสุด"><span class="chip chip-passed">ตรวจผ่านทั้งหมด</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUPERVISOR -->
+    <section role="tabpanel" id="panel-supervisor" aria-labelledby="tab-supervisor" hidden>
+      <div class="panel-inner mixed-script">
+        <div class="sheet brief-strip">
+          <div>
+            <div class="brief-label">Sticky Contextual Action Bar</div>
+            <div class="brief-value">ยึด ScheduleContextBar เป็นแถบลอยด้านล่าง (Polaris Contextual Bar) เมื่อเลือกวันในตารางยาว</div>
+          </div>
+          <div>
+            <div class="brief-label">Unified Filter Cards</div>
+            <div class="brief-value">ใช้แผ่นขาวมีเงาบางเท่ากันทุกการ์ดและเน้นขอบน้ำเงินเข้ม (#1E4E9C) เฉพาะตัวกรองที่เปิดอยู่</div>
+          </div>
+        </div>
+
+        <div class="polaris-shell">
+          <div class="polaris-topbar">
+            <div class="topbar-left">
+              <span class="brand-badge" aria-hidden="true">
+                <svg class="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              </span>
+              <div>
+                <div style="font-weight: 700;">อาคารเรียนรวม B</div>
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">หัวหน้างาน: มานี ตรวจดี</div>
+              </div>
+            </div>
+            <div class="segmented" role="navigation" aria-label="เมนูหัวหน้างาน">
+              <button type="button" aria-pressed="true">ตึกของฉัน</button>
+              <button type="button" aria-pressed="false">จัดตารางงาน</button>
+              <button type="button" aria-pressed="false">บัญชี</button>
+            </div>
+          </div>
+
+          <div style="padding: 1.25rem; display: grid; gap: 1rem;">
+            <div class="filter-tiles">
+              <button type="button" class="filter-tile" aria-pressed="true">
+                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--color-pending);">รอตรวจ</span>
+                <span class="tabular" style="font-size: 1.5rem; font-weight: 700;">5 จุด</span>
+              </button>
+              <button type="button" class="filter-tile" aria-pressed="false">
+                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--color-rework);">รอแม่บ้านแก้</span>
+                <span class="tabular" style="font-size: 1.5rem; font-weight: 700;">2 จุด</span>
+              </button>
+              <button type="button" class="filter-tile" aria-pressed="false">
+                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--color-passed);">ตรวจผ่านแล้ว</span>
+                <span class="tabular" style="font-size: 1.5rem; font-weight: 700;">14 จุด</span>
+              </button>
+            </div>
+
+            <div class="split-grid">
+              <article class="sheet sheet-pad" style="display: grid; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div>
+                    <span class="mono code-tag">B-04</span>
+                    <span class="tabular" style="font-size: 0.8125rem; color: var(--color-text-2);">รอบ 09:00–10:00</span>
+                    <h3 style="font-size: 1rem; font-weight: 700; margin-block-start: 0.25rem;">ห้องน้ำหญิง ชั้น 2</h3>
+                  </div>
+                  <span class="chip chip-pending">รอตรวจ</span>
+                </div>
+                <p style="color: var(--color-text-2);">ส่งงานเมื่อ 09:42 น. โดย สมหญิง ใจดี (เรียบร้อย)</p>
+                <button type="button" class="btn btn-primary">สแกนตรวจจุดนี้</button>
+              </article>
+
+              <article class="sheet sheet-pad" style="display: grid; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div>
+                    <span class="mono code-tag">B-06</span>
+                    <span class="tabular" style="font-size: 0.8125rem; color: var(--color-text-2);">รอบ 09:00–10:00</span>
+                    <h3 style="font-size: 1rem; font-weight: 700; margin-block-start: 0.25rem;">โถงลิฟต์และกระจกชั้น 3</h3>
+                  </div>
+                  <span class="chip chip-pending">รอตรวจ</span>
+                </div>
+                <p style="color: var(--color-text-2);">ส่งงานเมื่อ 09:50 น. โดย วิไล รักสะอาด (พบปัญหา: กระจกมีคราบ)</p>
+                <button type="button" class="btn btn-primary">สแกนตรวจจุดนี้</button>
+              </article>
+            </div>
+
+            <div class="sup-floating-bar" role="region" aria-label="แถบจัดการตารางงานที่เลือก">
+              <div>
+                <div style="font-weight: 700;">เลือกอยู่: สมหญิง ใจดี · ศุกร์ 4 ธ.ค. 2569</div>
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">พื้นที่ประจำ B-04 · กะเช้า · เข้างานแล้ว 07:02 น.</div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="btn btn-primary">แก้วันนี้</button>
+                <button type="button" class="btn">แก้ตารางประจำ</button>
+                <button type="button" class="btn">เพิ่มเวลาที่ขาด</button>
+                <button type="button" class="btn">ย้ายพื้นที่</button>
+                <button type="button" class="btn">ปิด</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CLEANER MOBILE -->
+    <section role="tabpanel" id="panel-cleaner" aria-labelledby="tab-cleaner" hidden>
+      <div class="panel-inner mixed-script">
+        <div class="phones-row">
+          <div class="phone-frame">
+            <div class="phone-topbar">
+              <div>
+                <div style="font-size: 1.125rem; font-weight: 700;">งานของฉัน</div>
+                <div style="font-size: 0.875rem; color: var(--color-text-2);">พื้นที่ B-04 · กะเช้า</div>
+              </div>
+              <span class="chip chip-passed">เข้างาน 07:02</span>
+            </div>
+
+            <div class="phone-body">
+              <div class="sheet" style="padding: 0.875rem 1rem;">
+                <div style="display: flex; justify-content: space-between; margin-block-end: 0.5rem;">
+                  <span style="font-size: 0.875rem; font-weight: 600; color: var(--color-text-2);">ส่งงานแล้ว</span>
+                  <span class="tabular" style="font-weight: 700;">3 / 5 จุด</span>
+                </div>
+                <div class="meter-track" style="block-size: 0.5rem;"><div class="meter-fill passed" style="inline-size: 60%;"></div></div>
+              </div>
+
+              <article class="sheet" style="overflow: hidden; border-color: var(--color-rework-border);">
+                <div style="background: var(--color-rework-bg); padding: 0.625rem 1rem; display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 0.875rem; font-weight: 700; color: var(--color-rework-strong);">ทำอันนี้ก่อน</span>
+                  <span class="chip chip-rework-solid">ต้องแก้ไข</span>
+                </div>
+                <div style="padding: 1rem; display: grid; gap: 0.625rem;">
+                  <div>
+                    <span class="mono code-tag">B-04</span>
+                    <span class="tabular" style="font-size: 0.875rem; color: var(--color-text-2);">09:00–10:00</span>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-block-start: 0.25rem;">ห้องน้ำชาย ชั้น 2</h3>
+                  </div>
+                  <div style="background: var(--color-rework-bg); border: 1px solid var(--color-rework-border); border-radius: var(--radius-md); padding: 0.625rem 0.75rem; font-size: 0.9375rem; color: var(--color-rework-strong);">
+                    หัวหน้าให้แก้ 09:40: พื้นหน้าอ่างล้างมือยังเปียกและไม่มีกระดาษเช็ดมือ
+                  </div>
+                  <p style="font-size: 0.9375rem; color: var(--color-text-3);">แก้แล้วสแกน QR ที่จุดนี้เพื่อส่งงานใหม่</p>
+                </div>
+              </article>
+
+              <div class="sheet" style="padding: 0.875rem 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600;">อ่างล้างมือและกระจกฝั่งขวา</div>
+                  <div class="tabular" style="font-size: 0.875rem; color: var(--color-text-2);">รอบ 10:00–11:00</div>
+                </div>
+                <span class="chip chip-idle">ยังไม่ทำ</span>
+              </div>
+            </div>
+
+            <nav class="phone-nav" aria-label="เมนูหลักมือถือ">
+              <a class="phone-nav-btn active" href="#my-work" aria-current="page">
+                <svg class="icon-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>งานของฉัน</span>
+              </a>
+              <a class="phone-nav-btn" href="#my-schedule">
+                <svg class="icon-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>ตารางของฉัน</span>
+              </a>
+              <a class="phone-nav-btn" href="#my-account">
+                <svg class="icon-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>บัญชี</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-topbar">
+              <div>
+                <div style="font-size: 1.125rem; font-weight: 700;">ลงเวลาทำงาน</div>
+                <div class="mono" style="font-size: 0.875rem; color: var(--color-text-2);">B-04 · ห้องน้ำชาย-หญิง ชั้น 2</div>
+              </div>
+              <span class="chip chip-passed">อยู่ในระยะ</span>
+            </div>
+
+            <div class="phone-body">
+              <div class="sheet" style="overflow: hidden;">
+                <div style="padding: 0.75rem 1rem; display: flex; justify-content: space-between; border-block-end: 1px solid var(--color-border-subtle);">
+                  <span style="font-weight: 600;">1. เข้างาน</span>
+                  <span class="tabular" style="font-weight: 700; color: var(--color-passed);">07:02 น.</span>
+                </div>
+                <div style="padding: 0.75rem 1rem; display: flex; justify-content: space-between; background: var(--color-accent-subtle); border-block-end: 1px solid var(--color-border-subtle);">
+                  <span style="font-weight: 700; color: var(--color-accent);">2. พักเที่ยง (ขั้นถัดไป)</span>
+                  <span class="tabular" style="font-size: 0.875rem; color: var(--color-accent);">11:00–12:00</span>
+                </div>
+                <div style="padding: 0.75rem 1rem; display: flex; justify-content: space-between; border-block-end: 1px solid var(--color-border-subtle); color: var(--color-text-2);">
+                  <span>3. กลับจากพักเที่ยง</span>
+                  <span style="font-size: 0.875rem;">รอดำเนินการ</span>
+                </div>
+                <div style="padding: 0.75rem 1rem; display: flex; justify-content: space-between; color: var(--color-text-2);">
+                  <span>4. เลิกงาน</span>
+                  <span class="tabular" style="font-size: 0.875rem;">16:00 น.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-bottom-bar">
+              <button type="button" class="btn btn-primary btn-phone-main">ลงเวลาพักเที่ยง</button>
+              <button type="button" class="btn btn-phone-sec">ลงเวลาขั้นตอนอื่น (2)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TYPOGRAPHY -->
+    <section role="tabpanel" id="panel-type" aria-labelledby="tab-type" hidden>
+      <div class="panel-inner mixed-script">
+        <div class="split-grid">
+          <article class="sheet sheet-pad">
+            <h2 style="font-size: 1rem; font-weight: 700;">ทดสอบฟอนต์ Anuphan Variable (ไม่มีหัว — Cadson Demak)</h2>
+            <p style="font-size: 0.8125rem; color: var(--color-text-2); margin-block-start: 0.25rem;">ไฟล์ Variable เดียวได้ครบ 400 / 500 / 600 / 700 กะทัดรัดในตาราง ลองสังเกตคู่ ข/ช และ ด/ค/ต ที่ขนาด 13px เทียบกับ Option 1</p>
+
+            <div class="glyph-grid">
+              <div class="glyph-box">
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">คู่ ข / ช (13px)</div>
+                <div style="font-size: 0.8125rem; font-weight: 600; margin-block-start: 0.25rem;">ข้ / ช้ · ของใช้ / ช่องชาร์จ</div>
+              </div>
+              <div class="glyph-box">
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">คู่ ผ / ฝ / พ / ฟ</div>
+                <div style="font-size: 0.8125rem; font-weight: 600; margin-block-start: 0.25rem;">ผนัง ฝ้า เพดาน ไฟ</div>
+              </div>
+              <div class="glyph-box">
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">คู่ ด / ค / ต</div>
+                <div style="font-size: 0.8125rem; font-weight: 600; margin-block-start: 0.25rem;">ดึก คืบ ตึก · ดิ / คิ</div>
+              </div>
+              <div class="glyph-box">
+                <div style="font-size: 0.8125rem; color: var(--color-text-2);">สระ-วรรณยุกต์ซ้อน</div>
+                <div style="font-size: 0.8125rem; font-weight: 600; margin-block-start: 0.25rem;">พื้นที่ ที่นั่ง ผู้ดูแล แก้ไข</div>
+              </div>
+            </div>
+
+            <div style="margin-block-start: 1rem; display: grid; gap: 0.5rem;">
+              <div style="font-size: 1.875rem; font-weight: 700;" class="tabular">30px · 94% (68/72 พื้นที่)</div>
+              <div style="font-size: 1.5rem; font-weight: 700;">24px · ห้องน้ำชาย ชั้น 2 อาคาร B</div>
+              <div style="font-size: 1rem; font-weight: 400;">16px (มือถือ) · แก้แล้วสแกน QR ที่จุดนี้เพื่อส่งงานใหม่ ภายใน 10:00 น.</div>
+              <div style="font-size: 0.875rem; font-weight: 400;">14px (Admin) · สมหญิง ใจดี เข้างาน 07:02 น. · ส่งแล้ว 14/18 จุด (±12 ม.)</div>
+              <div style="font-size: 0.8125rem; font-weight: 600; color: var(--color-text-2);" class="mono">13px (Code) · A-01 / B-04 / I01 / 08:30 / 999+</div>
+            </div>
+          </article>
+
+          <article class="sheet sheet-pad">
+            <h2 style="font-size: 1rem; font-weight: 700;">ตัวอย่างพรีวิวป้ายพิมพ์ D5 ด้วยฟอนต์ Anuphan</h2>
+            <p style="font-size: 0.8125rem; color: var(--color-text-2); margin-block-start: 0.25rem;">ตัวอักษรไม่มีหัวให้บุคลิกป้ายอาคารสมัยใหม่ อ่านชัดในระยะ 1–2 เมตร</p>
+            <div class="d5-preview-bg" style="margin-block-start: 0.875rem;">
+              <div class="d5-card">
+                <div style="font-size: 0.8125rem; font-weight: 700;">จุดตรวจความสะอาด</div>
+                <div class="qr-placeholder" aria-hidden="true"></div>
+                <div style="font-size: 1.25rem; font-weight: 700;">ห้องน้ำชาย ชั้น 2</div>
+                <div class="mono" style="font-size: 0.8125rem; color: #333333;">อาคารเรียนรวม B · รหัส B-04</div>
+                <div style="font-size: 0.8125rem; font-weight: 600;">สแกนด้วยกล้องมือถือ</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.id.replace('tab-', 'panel-')));
+
+    function selectTab(nextTab, focusTab = false) {
+      tabs.forEach((tab, i) => {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+      nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (focusTab) nextTab.focus();
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        let target = null;
+        if (e.key === 'ArrowRight') target = tabs[(idx + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') target = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') target = tabs[0];
+        if (e.key === 'End') target = tabs[tabs.length - 1];
+        if (target) {
+          e.preventDefault();
+          selectTab(target, true);
+        }
+      });
+    });
+
+    document.querySelectorAll('.filter-pills .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pill.parentElement.querySelectorAll('.filter-pill').forEach((p) => p.setAttribute('aria-pressed', 'false'));
+        pill.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.querySelectorAll('.filter-tiles .filter-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const wasPressed = tile.getAttribute('aria-pressed') === 'true';
+        document.querySelectorAll('.filter-tiles .filter-tile').forEach((t) => t.setAttribute('aria-pressed', 'false'));
+        tile.setAttribute('aria-pressed', String(!wasPressed));
+      });
+    });
+
+    document.querySelectorAll('.segmented button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
