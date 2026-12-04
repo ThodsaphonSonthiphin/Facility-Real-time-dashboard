@@ -48,7 +48,7 @@ export function CoveragePanel({ title, metric, groups, onGroup }: CoveragePanelP
             data-tap=""
             aria-pressed={group.selected}
             onClick={() => onGroup(group.key)}
-            className={`inline-flex min-h-11 max-w-full cursor-pointer items-center gap-1.5 rounded-none border border-border bg-surface px-2.5 text-left font-display text-xs font-medium text-text transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent lg:min-h-9 ${focusRing}`}
+            className={`inline-flex min-h-12 max-w-full cursor-pointer items-center gap-1.5 rounded-none border border-border bg-surface px-2.5 text-left font-display text-xs font-medium text-text transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent lg:min-h-9 ${focusRing}`}
           >
             {group.tone && (
               <span
