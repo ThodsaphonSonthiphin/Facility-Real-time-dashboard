@@ -4,9 +4,9 @@ import { focusRing } from '../styles';
 import { useCleanerBottomNav } from './useCleanerBottomNav';
 
 const tabBase =
-  `flex min-h-14 flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs whitespace-nowrap no-underline transition-colors duration-150 ${focusRing}`;
-const tabActive = 'bg-accent-subtle text-accent font-bold';
-const tabIdle = 'font-semibold text-text-3 hover:bg-surface-2';
+  `flex min-h-14 flex-col items-center justify-center gap-1 rounded-none border-t-2 px-2 py-1.5 font-display text-xs whitespace-nowrap no-underline transition-colors duration-150 ${focusRing}`;
+const tabActive = 'border-t-signal bg-surface font-semibold text-text';
+const tabIdle = 'border-t-transparent font-medium text-text-2 hover:text-text';
 
 /**
  * 3-tab mobile bottom navigation bar for Cleaner screens (`งานของฉัน`, `ตารางของฉัน`, `บัญชี`).

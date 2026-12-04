@@ -56,9 +56,9 @@ const adminGroups = [
   },
 ] as const;
 
-const linkClass = `flex min-h-12 items-center gap-2.5 rounded-lg px-2.5 text-sm no-underline lg:min-h-10 ${focusRing}`;
-const idleClass = 'font-semibold text-text-3 hover:bg-surface-2';
-const activeClass = 'bg-accent-subtle font-bold text-accent';
+const linkClass = `flex min-h-12 items-center gap-2.5 rounded-none border-l-2 px-2.5 font-display text-sm no-underline transition-colors duration-150 lg:min-h-10 ${focusRing}`;
+const idleClass = 'border-l-transparent font-medium text-text-3 hover:bg-bg hover:text-text';
+const activeClass = 'border-l-signal bg-surface-2 font-semibold text-text';
 
 export function AdminNav({
   mobileDisclosure = false,
@@ -86,7 +86,7 @@ export function AdminNav({
     <nav aria-label="เมนูแอดมิน" className="flex flex-col gap-4 print:hidden">
       {adminGroups.map((group) => (
         <div key={group.label} className="flex flex-col gap-0.5">
-          <p id={`${idPrefix}-${group.label}`} className="px-2.5 pb-1 text-xs font-bold text-text-2">
+          <p id={`${idPrefix}-${group.label}`} className="px-2.5 pb-1 font-mono text-xs font-medium text-text-2">
             {group.label}
           </p>
           <ul aria-labelledby={`${idPrefix}-${group.label}`} className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -105,7 +105,7 @@ export function AdminNav({
                       {open > 0 && (
                         <span
                           title={String(open)}
-                          className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-md bg-rework px-1.5 text-xs font-bold text-on-accent tabular-nums"
+                          className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-none bg-rework px-1.5 font-mono text-xs font-bold text-on-accent tabular-nums"
                         >
                           {open > 999 ? '999+' : open}
                         </span>
@@ -142,7 +142,7 @@ export function AdminNav({
         data-tap=""
         aria-expanded={mobileOpen}
         aria-haspopup="dialog"
-        className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border-control bg-surface px-3 text-sm font-semibold whitespace-nowrap text-accent lg:hidden ${focusRing}`}
+        className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-border-control bg-surface px-3 font-display text-sm font-semibold whitespace-nowrap text-text lg:hidden ${focusRing}`}
         onClick={() => setMobileOpen(true)}
       >
         <Menu aria-hidden="true" className="size-4" />
@@ -150,7 +150,7 @@ export function AdminNav({
         {open > 0 && (
           <span
             aria-hidden="true"
-            className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-rework px-1 text-xs font-bold text-on-accent tabular-nums"
+            className="inline-flex h-5 min-w-5 items-center justify-center rounded-none bg-rework px-1 font-mono text-xs font-bold text-on-accent tabular-nums"
           >
             {open > 99 ? '99+' : open}
           </span>
@@ -170,7 +170,7 @@ export function AdminNav({
             {renderMenu('drawer-menu')}
             {footer && (
               <div className="mt-auto border-t border-border pt-4">
-                <div className="rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-sm">{footer}</div>
+                <div className="rounded-none border border-border bg-bg px-3 py-2.5 text-sm">{footer}</div>
               </div>
             )}
           </div>
@@ -182,7 +182,7 @@ export function AdminNav({
         {renderMenu('sidebar-menu')}
         {footer && (
           <div className="mt-auto pt-4">
-            <div className="rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-sm">{footer}</div>
+            <div className="rounded-none border border-border bg-bg px-3 py-2.5 text-sm">{footer}</div>
           </div>
         )}
       </div>

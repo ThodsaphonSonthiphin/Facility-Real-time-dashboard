@@ -4,12 +4,14 @@ import { useAppSelector } from '../../../store/hooks';
 import { focusRing } from '../styles';
 
 const itemBase =
-  `flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md px-3 text-sm whitespace-nowrap no-underline transition-colors duration-150 sm:min-h-9 sm:flex-none ${focusRing}`;
-const itemActive = 'bg-accent-subtle text-accent font-bold';
-const itemIdle = 'font-semibold text-text-3 hover:bg-surface-2';
+  `flex min-h-12 flex-1 items-center justify-center gap-2 rounded-sm px-3 font-display text-sm whitespace-nowrap no-underline transition-colors duration-150 sm:min-h-9 sm:flex-none ${focusRing}`;
+const itemActive = 'bg-surface-2 font-semibold text-text';
+const itemIdle = 'font-medium text-text-2 hover:bg-bg hover:text-text';
 
 const bottomTabBase =
-  `flex min-h-14 flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs whitespace-nowrap no-underline transition-colors duration-150 ${focusRing}`;
+  `flex min-h-14 flex-col items-center justify-center gap-1 rounded-none border-t-2 px-2 py-1.5 font-display text-xs whitespace-nowrap no-underline transition-colors duration-150 ${focusRing}`;
+const bottomTabActive = 'border-t-signal bg-surface font-semibold text-text';
+const bottomTabIdle = 'border-t-transparent font-medium text-text-2 hover:text-text';
 
 /**
  * Tablet and Desktop top switcher for Supervisor surfaces (`/my-building`, `/schedule-management`, `/my-account`).
@@ -18,7 +20,7 @@ export function SupervisorNav() {
   return (
     <nav
       aria-label="เมนูหัวหน้างาน"
-      className="flex min-w-0 items-center gap-1 rounded-lg border border-border bg-surface-2 p-1 print:hidden"
+      className="flex min-w-0 items-center gap-1 rounded-none border-0 bg-transparent p-0 print:hidden"
     >
       <NavLink
         to="/my-building"
@@ -69,7 +71,7 @@ export function SupervisorBottomNav() {
         <NavLink
           to="/my-building"
           data-tap=""
-          className={({ isActive }) => `${bottomTabBase} ${isActive ? itemActive : itemIdle}`}
+          className={({ isActive }) => `${bottomTabBase} ${isActive ? bottomTabActive : bottomTabIdle}`}
         >
           <Building2 aria-hidden="true" className="size-5 shrink-0" />
           <span>ตึกของฉัน</span>
@@ -77,7 +79,7 @@ export function SupervisorBottomNav() {
         <NavLink
           to="/schedule-management"
           data-tap=""
-          className={({ isActive }) => `${bottomTabBase} ${isActive ? itemActive : itemIdle}`}
+          className={({ isActive }) => `${bottomTabBase} ${isActive ? bottomTabActive : bottomTabIdle}`}
         >
           <CalendarDays aria-hidden="true" className="size-5 shrink-0" />
           <span>จัดตารางงาน</span>
@@ -85,7 +87,7 @@ export function SupervisorBottomNav() {
         <NavLink
           to="/my-account"
           data-tap=""
-          className={({ isActive }) => `${bottomTabBase} ${isActive ? itemActive : itemIdle}`}
+          className={({ isActive }) => `${bottomTabBase} ${isActive ? bottomTabActive : bottomTabIdle}`}
         >
           <User aria-hidden="true" className="size-5 shrink-0" />
           <span>บัญชี</span>

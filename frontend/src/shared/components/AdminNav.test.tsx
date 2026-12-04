@@ -7,6 +7,8 @@ import { makeStore } from '../../store';
 import { fakeServer, type FakeResponse } from '../../test/fakeServer';
 import { attendanceGpsAlert } from '../../test/liveFixtures';
 import { AdminNav } from './AdminNav';
+import { AdminPageHeader } from './AdminPageHeader/AdminPageHeader';
+import { ProjectLogo } from './ProjectLogo';
 
 function renderMobileNav(path = '/dashboard') {
   fakeServer({ 'GET /api/admin/alerts': () => ({ status: 200, body: [] }) });
@@ -119,5 +121,21 @@ describe('AdminNav (3-group IA + mobile slide-over Drawer)', () => {
       'บัญชีผู้ใช้',
       'ประวัติการแก้ไข',
     ]);
+  });
+});
+
+describe('AdminPageHeader', () => {
+  it('renders optional mono kicker above the page heading', () => {
+    render(<AdminPageHeader kicker="01 / OVERVIEW" title="ภาพรวมหน้างาน" />);
+    expect(screen.getByText('01 / OVERVIEW')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'ภาพรวมหน้างาน' })).toBeInTheDocument();
+  });
+});
+
+describe('ProjectLogo', () => {
+  it('renders the Showroom Minimal typographic lockup with the dashboard name', () => {
+    render(<ProjectLogo />);
+    expect(screen.getByText('FACILITY OPS')).toBeInTheDocument();
+    expect(screen.getByText('Janitorial Management Dashboard')).toBeInTheDocument();
   });
 });

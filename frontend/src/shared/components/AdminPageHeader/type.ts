@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 
 export interface AdminPageHeaderProps {
+  /** Optional mono uppercase section kicker rendered above the heading. */
+  kicker?: string;
   /** Main page heading (`h1`). */
   title: ReactNode;
   /** Prominent title for a landing page. */
