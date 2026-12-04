@@ -92,7 +92,7 @@ flowchart TD
 | Signal Orange hover | `--color-signal-hover` | `#9a3412` | hover ของปุ่ม `variant="signal"` (7.4:1) |
 | Signal subtle | `--color-signal-bg` | `#fff7ed` | พื้นอ่อนแจ้งเตือน/ช่องกำลังดำเนินการ |
 | Signal border | `--color-signal-border` | `#fed7aa` | ขอบอ่อนกล่องเน้น Signal |
-| Status: Rework | `--color-rework` / `-bg` / `-border` / `-strong` | `#dc2626` / `#fef2f2` / `#fecaca` / `#b91c1c` | ต้องแก้ไข, ปุ่ม `danger` / `dangerSolid` |
+| Status: Rework | `--color-rework` / `-bg` / `-border` / `-strong` | `#b91c1c` / `#fef2f2` / `#fecaca` / `#991b1b` | ต้องแก้ไข, ปุ่ม `danger` / `dangerSolid` (5.91:1 บน `#fef2f2`, 5.89:1 บน `#f4f4f5`) |
 | Status: Overdue | `--color-overdue` / `-bg` / `-border` / `-strong` | `#c2410c` / `#fff7ed` / `#fed7aa` / `#9a3412` | เลยเวลา, ยังไม่มีคน (5.17:1) |
 | Status: Pending | `--color-pending` / `-bg` / `-border` | `#0f766e` / `#f0fdfa` / `#99f6e4` | รอตรวจ, มีคนทำแทน (5.4:1) |
 | Status: Passed | `--color-passed` / `-bg` / `-border` / `-strong` | `#047857` / `#ecfdf5` / `#a7f3d0` / `#065f46` | ตรวจผ่าน, ทำงานอยู่ (5.5:1) |

@@ -40,8 +40,14 @@ function timelineRows(attendance: AttendanceState): TimelineRow[] {
  * says "ไม่ต้องลงเวลาเนื่องจากลา" once a recorded departure and leave make it unnecessary (spec §7).
  */
 export function AttendanceTimeline({ attendance, next }: { attendance: AttendanceState; next?: AttendanceEvent }) {
-  const rows = timelineRows(attendance);
-  const recordedCount = rows.filter((row) => row.state === 'recorded').length;
+  const rows = timelineRows(attendance).map((row) => {
+    const actualAt = row.state === 'recorded' ? row.occurredAt : undefined;
+    const recorded = actualAt != null;
+    const onLeave = row.state === 'not-applicable';
+    const isNext = !recorded && row.eventType === next && !onLeave;
+    return { row, actualAt, recorded, onLeave, isNext };
+  });
+  const recordedCount = rows.filter((item) => item.recorded).length;
 
   return (
     <div className="flex flex-col gap-3">
@@ -54,9 +60,7 @@ export function AttendanceTimeline({ attendance, next }: { attendance: Attendanc
         className="grid gap-1"
         style={{ gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }}
       >
-        {rows.map((row) => {
-          const recorded = row.state === 'recorded';
-          const isNext = !recorded && row.eventType === next && row.state !== 'not-applicable';
+        {rows.map(({ row, recorded, isNext }) => {
           const barClass = recorded ? 'bg-accent' : isNext ? 'bg-signal' : 'bg-skeleton';
           return <span key={row.eventType} aria-hidden="true" className={`h-1.5 ${barClass}`} />;
         })}
@@ -65,11 +69,7 @@ export function AttendanceTimeline({ attendance, next }: { attendance: Attendanc
         className="m-0 flex list-none flex-col divide-y divide-border overflow-hidden rounded-none border border-border bg-surface p-0"
         aria-label="วันนี้"
       >
-        {rows.map((row, index) => {
-          const actualAt = row.state === 'recorded' ? row.occurredAt : undefined;
-          const recorded = actualAt != null;
-          const onLeave = row.state === 'not-applicable';
-          const isNext = !recorded && row.eventType === next && !onLeave;
+        {rows.map(({ row, actualAt, recorded, onLeave, isNext }, index) => {
           const dot = recorded
             ? 'bg-passed text-on-accent'
             : isNext
@@ -110,7 +110,7 @@ export function AttendanceTimeline({ attendance, next }: { attendance: Attendanc
                     recorded ? 'font-mono font-bold text-passed' : isNext ? 'font-semibold text-signal-text' : 'text-text-2'
                   }`}
                 >
-                  {recorded ? formatTime(actualAt) : actionStateLabel[row.state]}
+                  {actualAt != null ? formatTime(actualAt) : actionStateLabel[row.state]}
                 </span>
               )}
               {row.withinRadius === false && (

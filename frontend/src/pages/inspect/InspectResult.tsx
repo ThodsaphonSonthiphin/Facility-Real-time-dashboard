@@ -51,14 +51,14 @@ export function InspectResult({ visit, draft, result }: InspectResultProps) {
           <section className={noteClass('success')}>
             <p className={verdictClass}>
               <strong>ผล: สะอาด</strong>
-              <StatusChip status={result.newPointStatus} size="lg" />
+              <StatusChip status={result.newPointStatus} size="lg" appearance="solid" />
             </p>
           </section>
         ) : (
           <section className={`flex flex-col gap-1 ${noteClass('error')}`}>
             <p className={verdictClass}>
               <strong>ผล: ไม่สะอาด</strong>
-              <StatusChip status={result.newPointStatus} size="lg" />
+              <StatusChip status={result.newPointStatus} size="lg" appearance="solid" />
             </p>
             <span>{`“${draft.defect.trim()}”`}</span>
             <span>{`${cleaner} จะเห็นสิ่งที่ต้องแก้ในหน้า “งานของฉัน” และตอนสแกนป้ายจุดนี้ เมื่อส่งงานใหม่แล้ว ให้ตรวจอีกครั้ง`}</span>

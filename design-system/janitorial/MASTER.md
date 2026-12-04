@@ -15,7 +15,7 @@ Showroom Minimal (Swiss Hairline Light, `facility-0242`–`facility-0246`, from 
 
 ## Colour
 
-Each colour has one meaning: **Ink (`--color-accent`, `#09090B`) for primary actions**, **Signal Orange (`--color-signal` `#EA580C` for non-text UI marks/borders/rails >= 3:1, `--color-signal-text` `#C2410C` for text and `variant="signal"` CTAs >= 4.5:1)** for brand, kickers, urgent focus, and priority CTAs; red, orange, teal, green, grey and purple for status (and `danger`/`dangerSolid` destructive confirmations).
+Each colour has one meaning: **Ink (`--color-accent`, `#09090B`) for primary actions**, **Signal Orange (`--color-signal` `#EA580C` for non-text UI marks/borders/rails on light surfaces `#FFFFFF`/`#FAFAFA` >= 3:1 and AA text 5.59:1 on `--color-ink-surface` `#09090B`; `--color-signal-text` `#C2410C` for text on light surfaces and `variant="signal"` CTAs >= 4.5:1)** for brand, kickers, urgent focus, and priority CTAs; red, orange, teal, green, grey and purple for status (and `danger`/`dangerSolid` destructive confirmations).
 
 | Role | Token (`@theme`) | Value | Meaning / use |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Each colour has one meaning: **Ink (`--color-accent`, `#09090B`) for primary act
 | Primary action hover | `--color-accent-hover` | `#27272A` | Hover and pressed state of primary Ink actions (14.6:1) |
 | Primary subtle | `--color-accent-subtle` | `#F4F4F5` | Selected state of toggle / segmented / choice tile |
 | On accent | `--color-on-accent` | `#FFFFFF` | Text on filled Ink, Signal, danger, or solid status colours |
-| Signal Orange (UI) | `--color-signal` | `#EA580C` | Signal Square, urgent `1.5 px` / `border-2` card border, active left rail, progress accent |
+| Signal Orange (UI) | `--color-signal` | `#EA580C` | Non-text on light surfaces (`#FFFFFF`/`#FAFAFA`, 3.57:1): Signal Square, urgent `1.5 px` / `border-2` card border, active left rail, progress accent; passes WCAG AA (5.59:1) for text on `--color-ink-surface` (`#09090B`) |
 | Signal Orange (Text / CTA) | `--color-signal-text` | `#C2410C` | Kicker text (`01 / ...`), `Button variant="signal"` fill with white text (5.17:1) |
 | Signal Orange hover | `--color-signal-hover` | `#9A3412` | Hover state of `Button variant="signal"` (7.4:1) |
 | Signal subtle | `--color-signal-bg` | `#FFF7ED` | Subtle highlight for active step / alert box |
@@ -49,7 +49,7 @@ A status is **always shown with its words** (never colour alone). `StatusChip` u
 
 | Point Status | Words | Tokens | Text / background / border (/ strong) |
 |---|---|---|---|
-| Rework | ต้องแก้ไข | `--color-rework`, `-bg`, `-border`, `-strong` | `#DC2626` / `#FEF2F2` / `#FECACA` / `#B91C1C` |
+| Rework | ต้องแก้ไข | `--color-rework`, `-bg`, `-border`, `-strong` | `#B91C1C` / `#FEF2F2` / `#FECACA` / `#991B1B` |
 | Overdue | เลยเวลา | `--color-overdue`, `-bg`, `-border`, `-strong` | `#C2410C` / `#FFF7ED` / `#FED7AA` / `#9A3412` |
 | PendingInspection | รอตรวจ | `--color-pending`, `-bg`, `-border` | `#0F766E` / `#F0FDFA` / `#99F6E4` |
 | Passed | ตรวจผ่าน | `--color-passed`, `-bg`, `-border`, `-strong` | `#047857` / `#ECFDF5` / `#A7F3D0` / `#065F46` |

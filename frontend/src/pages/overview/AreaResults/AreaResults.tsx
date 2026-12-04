@@ -121,6 +121,7 @@ export function AreaResults({
                   <th scope="row">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <span className="font-mono text-xs font-bold text-text-2">{row.code}</span>
+                      {' '}
                       <span className="font-medium text-text">{row.name}</span>
                     </div>
                     {row.originsIncomplete && (

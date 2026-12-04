@@ -57,7 +57,7 @@ export function KpiCard({
             {unit ? (
               <>
                 {' '}
-                <small className="text-xs font-semibold text-text-2">{unit}</small>
+                <small className="font-sans text-xs font-semibold text-text-2">{unit}</small>
               </>
             ) : null}
           </div>

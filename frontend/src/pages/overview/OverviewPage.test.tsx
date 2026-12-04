@@ -96,7 +96,9 @@ describe('OverviewPage', () => {
     expect(enteredButton).toHaveFocus();
     await user.keyboard('{Enter}');
 
-    expect(await screen.findByRole('region', { name: 'พื้นที่ที่ลงเวลาแล้ว' })).toBeVisible();
+    const enteredRegion = await screen.findByRole('region', { name: 'พื้นที่ที่ลงเวลาแล้ว' });
+    expect(enteredRegion).toBeVisible();
+    expect(within(enteredRegion).getByRole('rowheader', { name: 'AR101 พื้นที่ทดลอง 101' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'ลงเวลาแล้ว 90 พื้นที่' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'ยังไม่ลงเวลา 10 พื้นที่' })).toHaveAttribute('aria-pressed', 'false');
     expect(new URLSearchParams(router.state.location.search).get('group')).toBe('entered');

@@ -33,4 +33,26 @@ describe('AttendanceTimeline (Showroom Minimal)', () => {
     expect(progress).toHaveAttribute('aria-valuenow', '1');
     expect(screen.getByRole('list', { name: 'วันนี้' })).toBeInTheDocument();
   });
+
+  it('keeps progressbar recordedCount and list items aligned when a recorded row lacks occurredAt', () => {
+    render(
+      <AttendanceTimeline
+        attendance={{
+          shift: 'Day',
+          events: [],
+          actions: [
+            { eventType: 'ShiftIn', state: 'recorded' },
+            { eventType: 'ShiftOut', state: 'pending' },
+          ],
+        }}
+        next="ShiftIn"
+      />,
+    );
+
+    const progress = screen.getByRole('progressbar', { name: 'ความคืบหน้าการลงเวลา' });
+    expect(progress).toHaveAttribute('aria-valuenow', '0');
+    const items = screen.getAllByRole('listitem');
+    expect(items[0]).toHaveTextContent('เข้างาน');
+    expect(items[0].querySelector('svg')).not.toBeInTheDocument();
+  });
 });

@@ -52,7 +52,7 @@ export function SubmitResult({ point, draft, result }: SubmitResultProps) {
       <span className="text-xl font-semibold">{`${point.name} · ${describeDraft(draft)}`}</span>
       <span className="text-lg text-text-3">{`${point.areaName} · ตึก ${point.buildingCode}`}</span>
       <p className="flex flex-wrap items-center justify-center gap-2 text-lg">
-        สถานะของจุดนี้ <StatusChip status={result.newPointStatus} size="lg" />
+        สถานะของจุดนี้ <StatusChip status={result.newPointStatus} size="lg" appearance="solid" />
       </p>
       <div className="flex w-full flex-col gap-3 text-left">
         {result.placement === 'Late' && (

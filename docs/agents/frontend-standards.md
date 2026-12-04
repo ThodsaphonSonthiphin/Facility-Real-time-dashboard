@@ -23,7 +23,7 @@ The rules `code-review` checks on any frontend change (its Standards axis). The 
 - Font sizes: phone body at least 16 px, Admin body at least 14 px, nothing below 13 px.
 - Targets: phone at least 48 px high, primary phone actions 56 px and full width; Admin at least 36 px.
 - A status is always shown with its words (`StatusChip`), never by colour alone.
-- Ink (`--color-accent`, `#09090B`) is the primary action color; Signal Orange (`--color-signal` `#EA580C` for UI marks/borders/rails >= 3:1, `--color-signal-text` `#C2410C` for text and `variant="signal"` CTAs >= 4.5:1) marks brand, kickers, urgent focus, and priority CTAs (`facility-0242`).
+- Ink (`--color-accent`, `#09090B`) is the primary action color; Signal Orange (`--color-signal` `#EA580C` is non-text on light surfaces `#FFFFFF`/`#FAFAFA` >= 3:1 for UI marks/borders/rails and passes WCAG AA 5.59:1 for text on `--color-ink-surface` `#09090B`; `--color-signal-text` `#C2410C` for text on light surfaces and `variant="signal"` CTAs >= 4.5:1) marks brand, kickers, urgent focus, and priority CTAs (`facility-0242`).
 - Every control has a visible focus style and an accessible name; labels are visible, not placeholder-only.
 - Loading, error, empty and disabled states are shown (see MASTER.md).
 - Self-hosted tri-font system via `@fontsource` (`Anuphan`, `IBM Plex Sans Thai Looped`, `JetBrains Mono`, `facility-0244`); never load fonts from third-party CDNs.
