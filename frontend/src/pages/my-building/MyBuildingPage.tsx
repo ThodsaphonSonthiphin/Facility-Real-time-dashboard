@@ -31,6 +31,7 @@ export function MyBuildingPage() {
   return (
     <main className="flex min-w-0 flex-col gap-4 text-base text-text sm:gap-5 sm:text-sm">
       <AdminPageHeader
+        kicker="02 / SUPERVISOR DESK"
         title="ตึกของฉัน"
         subtitle={data ? `${shiftLabel[data.shift]} · ${countLine(data)}` : ''}
         actions={
@@ -83,7 +84,7 @@ function Summary({
           count={count('PendingInspection')}
           icon={Hourglass}
           pressed={selected === 'PendingInspection'}
-          look="border-pending-border bg-pending-bg text-pending"
+          iconTone="text-pending"
           onClick={() => onToggle('PendingInspection')}
         />
         <FilterTile
@@ -91,7 +92,7 @@ function Summary({
           count={count('Rework')}
           icon={RotateCcw}
           pressed={selected === 'Rework'}
-          look="border-border bg-surface text-rework"
+          iconTone="text-rework"
           onClick={() => onToggle('Rework')}
         />
         <FilterTile
@@ -99,7 +100,7 @@ function Summary({
           count={count('Passed')}
           icon={Check}
           pressed={selected === 'Passed'}
-          look="border-border bg-surface text-passed"
+          iconTone="text-passed"
           onClick={() => onToggle('Passed')}
         />
       </ul>
@@ -117,14 +118,14 @@ function FilterTile({
   count,
   icon: Icon,
   pressed,
-  look,
+  iconTone,
   onClick,
 }: {
   label: string;
   count: number;
   icon: LucideIcon;
   pressed: boolean;
-  look: string;
+  iconTone: string;
   onClick: () => void;
 }) {
   return (
@@ -134,13 +135,13 @@ function FilterTile({
         data-tap=""
         aria-pressed={pressed}
         onClick={onClick}
-        className={`flex h-full min-h-16 w-full cursor-pointer flex-col-reverse items-start justify-between gap-1 rounded-lg border px-2.5 py-2 text-left transition-colors ${look} ${
-          pressed ? 'ring-2 ring-accent ring-inset' : 'hover:border-accent'
+        className={`flex h-full min-h-16 w-full cursor-pointer flex-col-reverse items-start justify-between gap-1 rounded-none px-2.5 py-2 text-left transition-colors ${
+          pressed ? 'border-2 border-accent bg-surface-2' : 'border border-border bg-surface hover:border-accent'
         } ${focusRing}`}
       >
-        <strong className="text-xl/tight font-bold text-text tabular-nums">{count}</strong>{' '}
-        <span className="flex items-center gap-1 text-xs/snug font-semibold">
-          <Icon aria-hidden="true" className="size-4 shrink-0" />
+        <strong className="font-mono text-2xl/tight font-bold text-text tabular-nums">{count}</strong>{' '}
+        <span className={`flex items-center gap-1 text-xs/snug font-semibold ${pressed ? 'text-text' : 'text-text-2'}`}>
+          <Icon aria-hidden="true" className={`size-4 shrink-0 ${iconTone}`} />
           <span className="min-w-0">{label}</span>
         </span>
       </button>
@@ -166,7 +167,7 @@ function BuildingList({
   );
   if (filter && matchingTotal === 0) {
     return (
-      <div className="flex flex-col items-start gap-2 rounded-lg border border-border bg-surface p-4">
+      <div className="flex flex-col items-start gap-2 rounded-none border border-border bg-surface p-4">
         <p className="text-text-2">ไม่มีจุดในสถานะที่เลือกตอนนี้</p>
         <Button variant="secondary" size="adaptive" onClick={onReset}>
           แสดงทุกสถานะ

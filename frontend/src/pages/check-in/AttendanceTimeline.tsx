@@ -34,73 +34,95 @@ function timelineRows(attendance: AttendanceState): TimelineRow[] {
 }
 
 /**
- * The design file's CheckIn list: one row per action of the slot's lifecycle, a recorded one with a green tick and its
- * time, the one the button below records next on a pale blue ground with a blue number, and the rest grey. Every action
- * without an actual fact shows its status, including explicit skips and missing scans, and says
- * "ไม่ต้องลงเวลาเนื่องจากลา" once a recorded departure and leave make it unnecessary (spec §7).
+ * Showroom Minimal CheckIn list: a compact horizontal step strip above the ordered lifecycle list. Recorded rows show
+ * a green tick and monospace timestamp, the next action is highlighted on a Signal Orange tint, and remaining actions
+ * stay neutral. Every action without an actual fact shows its status, including explicit skips and missing scans, and
+ * says "ไม่ต้องลงเวลาเนื่องจากลา" once a recorded departure and leave make it unnecessary (spec §7).
  */
 export function AttendanceTimeline({ attendance, next }: { attendance: AttendanceState; next?: AttendanceEvent }) {
+  const rows = timelineRows(attendance);
+  const recordedCount = rows.filter((row) => row.state === 'recorded').length;
+
   return (
-    <ol
-      className="m-0 flex list-none flex-col divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface p-0"
-      aria-label="วันนี้"
-    >
-      {timelineRows(attendance).map((row, index) => {
-        const actualAt = row.state === 'recorded' ? row.occurredAt : undefined;
-        const recorded = actualAt != null;
-        const onLeave = row.state === 'not-applicable';
-        const isNext = !recorded && row.eventType === next && !onLeave;
-        const dot = recorded
-          ? 'bg-passed text-on-accent'
-          : isNext
-            ? 'bg-accent text-on-accent'
-            : 'border border-border bg-idle-bg text-idle';
-        return (
-          <li
-            key={row.eventType}
-            className={`flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 ${
-              isNext ? 'bg-accent-subtle' : ''
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              // The number is drawn from data-n, so it is not part of the row's text
-              data-n={index + 1}
-              className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${recorded ? '' : 'before:content-[attr(data-n)]'} ${dot}`}
+    <div className="flex flex-col gap-3">
+      <div
+        role="progressbar"
+        aria-label="ความคืบหน้าการลงเวลา"
+        aria-valuemin={0}
+        aria-valuemax={rows.length}
+        aria-valuenow={recordedCount}
+        className="grid gap-1"
+        style={{ gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }}
+      >
+        {rows.map((row) => {
+          const recorded = row.state === 'recorded';
+          const isNext = !recorded && row.eventType === next && row.state !== 'not-applicable';
+          const barClass = recorded ? 'bg-accent' : isNext ? 'bg-signal' : 'bg-skeleton';
+          return <span key={row.eventType} aria-hidden="true" className={`h-1.5 ${barClass}`} />;
+        })}
+      </div>
+      <ol
+        className="m-0 flex list-none flex-col divide-y divide-border overflow-hidden rounded-none border border-border bg-surface p-0"
+        aria-label="วันนี้"
+      >
+        {rows.map((row, index) => {
+          const actualAt = row.state === 'recorded' ? row.occurredAt : undefined;
+          const recorded = actualAt != null;
+          const onLeave = row.state === 'not-applicable';
+          const isNext = !recorded && row.eventType === next && !onLeave;
+          const dot = recorded
+            ? 'bg-passed text-on-accent'
+            : isNext
+              ? 'bg-signal-text text-on-accent'
+              : 'border border-border bg-idle-bg text-idle';
+          return (
+            <li
+              key={row.eventType}
+              className={`flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 ${isNext ? 'bg-signal-bg' : ''}`}
             >
-              {recorded && <Check className="size-4" />}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className={`text-base font-bold ${isNext ? 'text-accent' : ''}`}>
-                {attendanceEventLabel(row.eventType, attendance.shift ?? undefined)}
-              </span>
-              {recorded && row.source === 'SupervisorAdd' && <span className="text-xs text-text-2">หัวหน้าเติมเวลา</span>}
-              {recorded && (row.source === 'AdminAdd' || row.source === 'AdminEdit') && (
-                <span className="text-xs text-text-2">แอดมินแก้เวลา</span>
-              )}
-              {onLeave && <span className="text-text-2">{actionStateLabel[row.state]}</span>}
-              {!recorded && !onLeave && row.expectedAt && (
-                <span className="text-xs text-text-2">{`แผน ${formatTime(row.expectedAt)}`}</span>
-              )}
-            </span>{' '}
-            {!onLeave && (
               <span
-                className={`max-w-24 text-right text-base tabular-nums ${
-                  recorded ? 'font-bold text-passed' : isNext ? 'font-semibold text-accent' : 'text-text-2'
-                }`}
+                aria-hidden="true"
+                // The number is drawn from data-n, so it is not part of the row's text
+                data-n={index + 1}
+                className={`flex size-6 shrink-0 items-center justify-center rounded-none font-mono text-xs font-extrabold ${recorded ? '' : 'before:content-[attr(data-n)]'} ${dot}`}
               >
-                {recorded ? formatTime(actualAt) : actionStateLabel[row.state]}
+                {recorded && <Check aria-hidden="true" className="size-4" />}
               </span>
-            )}
-            {row.withinRadius === false && (
-              <>
-                {' '}
-                <span className="text-xs font-bold text-overdue">ไกลป้าย</span>
-              </>
-            )}
-          </li>
-        );
-      })}
-    </ol>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className={`text-base font-bold ${isNext ? 'text-signal-text' : 'text-text'}`}>
+                  {attendanceEventLabel(row.eventType, attendance.shift ?? undefined)}
+                </span>
+                {recorded && row.source === 'SupervisorAdd' && <span className="text-xs text-text-2">หัวหน้าเติมเวลา</span>}
+                {recorded && (row.source === 'AdminAdd' || row.source === 'AdminEdit') && (
+                  <span className="text-xs text-text-2">แอดมินแก้เวลา</span>
+                )}
+                {onLeave && <span className="text-text-2">{actionStateLabel[row.state]}</span>}
+                {!recorded && !onLeave && row.expectedAt && (
+                  <span className="text-xs text-text-2">
+                    {'แผน '}
+                    <span className="font-mono tabular-nums">{formatTime(row.expectedAt)}</span>
+                  </span>
+                )}
+              </span>{' '}
+              {!onLeave && (
+                <span
+                  className={`max-w-24 text-right text-base tabular-nums ${
+                    recorded ? 'font-mono font-bold text-passed' : isNext ? 'font-semibold text-signal-text' : 'text-text-2'
+                  }`}
+                >
+                  {recorded ? formatTime(actualAt) : actionStateLabel[row.state]}
+                </span>
+              )}
+              {row.withinRadius === false && (
+                <>
+                  {' '}
+                  <span className="text-xs font-bold text-overdue">ไกลป้าย</span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

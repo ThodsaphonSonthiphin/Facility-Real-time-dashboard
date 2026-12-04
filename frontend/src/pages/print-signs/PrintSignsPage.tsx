@@ -117,7 +117,7 @@ const sizeOptions: { value: SignSize; label: string }[] = [
 
 // One A4 sheet: 210 × 297 mm with an 8 mm margin, signs cut along the dashed lines. The sheet is measured in
 // millimetres as printed before the move (facility-0087 rule 8); no token is in mm. On screen it floats on the page
-const sheetClass = 'mx-auto grid h-[297mm] w-[210mm] border border-border bg-sign-paper p-[8mm] print:m-0 print:border-0';
+const sheetClass = 'mx-auto grid h-[297mm] w-[210mm] border border-border bg-sign-paper p-[8mm] shadow-print-preview print:m-0 print:border-0 print:shadow-none';
 
 const sheetGrid: Record<SignSize, string> = {
   small: 'grid-cols-2 grid-rows-3',

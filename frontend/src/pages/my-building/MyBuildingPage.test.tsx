@@ -249,4 +249,38 @@ describe('MyBuildingPage (M15, facility-0057)', () => {
     await screen.findByRole('region', { name: 'ตึกทดลอง' });
     expect(screen.queryByRole('navigation', { name: 'เมนูหลักแม่บ้าน' })).not.toBeInTheDocument();
   });
+
+  it('starts all three inspection filter tiles unpressed and toggles aria-pressed on click (Showroom Minimal)', async () => {
+    serve(myBuilding([section(fourPoints)]));
+    const { user } = await renderApp('/my-building');
+
+    await screen.findByRole('region', { name: 'ตึกทดลอง' });
+    expect(screen.getByText('02 / SUPERVISOR DESK')).toBeInTheDocument();
+
+    const pendingTile = screen.getByRole('button', { name: /รอตรวจ/ });
+    const reworkTile = screen.getByRole('button', { name: /รอแม่บ้านแก้/ });
+    const passedTile = screen.getByRole('button', { name: /ตรวจผ่าน/ });
+
+    expect(pendingTile).toHaveAttribute('aria-pressed', 'false');
+    expect(reworkTile).toHaveAttribute('aria-pressed', 'false');
+    expect(passedTile).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(pendingTile);
+    expect(pendingTile).toHaveAttribute('aria-pressed', 'true');
+    expect(reworkTile).toHaveAttribute('aria-pressed', 'false');
+    expect(passedTile).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(reworkTile);
+    expect(pendingTile).toHaveAttribute('aria-pressed', 'false');
+    expect(reworkTile).toHaveAttribute('aria-pressed', 'true');
+    expect(passedTile).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(passedTile);
+    expect(pendingTile).toHaveAttribute('aria-pressed', 'false');
+    expect(reworkTile).toHaveAttribute('aria-pressed', 'false');
+    expect(passedTile).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(passedTile);
+    expect(passedTile).toHaveAttribute('aria-pressed', 'false');
+  });
 });

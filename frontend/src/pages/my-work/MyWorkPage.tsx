@@ -87,7 +87,7 @@ function StateCard({
   const look = tones[tone];
   return (
     <section
-      className={`flex flex-col items-center gap-3 rounded-lg border bg-surface px-4 py-6 text-center ${look.frame}`}
+      className={`flex flex-col items-center gap-3 rounded-none border bg-surface px-4 py-6 text-center ${look.frame}`}
     >
       <span className={`flex size-16 items-center justify-center rounded-full ${look.circle}`}>{icon}</span>
       <strong className="text-xl">{title}</strong>
@@ -120,7 +120,7 @@ function WorkList({ work }: { work: MyWork }) {
         issues={issueCount}
       />
       {covered.length > 0 && (
-        <p className="flex items-start gap-2 rounded-md border border-break-border bg-break-bg px-3 py-2 text-sm text-break">
+        <p className="flex items-start gap-2 rounded-none border border-break-border bg-break-bg px-3 py-2 text-sm text-break">
           <ArrowRightLeft aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           {`กะนี้ทำแทนที่ ${covered.map((area) => area.areaName).join(', ')}`}
         </p>
@@ -179,7 +179,7 @@ function ShiftSummaryCard({
             {shiftOut ? ` · เลิกงาน ${formatTime(shiftOut.occurredAt)}` : ''}
           </span>
         </div>
-        <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${statusLook.pill}`}>
+        <span className={`inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1 text-xs font-semibold ${statusLook.pill}`}>
           <statusLook.Icon aria-hidden="true" className="size-4 shrink-0" />
           <span>{statusLook.label}</span>
         </span>
@@ -187,7 +187,7 @@ function ShiftSummaryCard({
 
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm tabular-nums">
-          <span className="font-semibold text-text">{`ส่งแล้ว ${sent} จาก ${total} จุด`}</span>
+          <span className="font-mono font-bold text-text">{`ส่งแล้ว ${sent} จาก ${total} จุด`}</span>
           <span className="text-text-2">
             {`คงเหลือ ${remaining}`}
             {issues > 0 && (
@@ -205,9 +205,9 @@ function ShiftSummaryCard({
             aria-valuemin={0}
             aria-valuemax={total}
             aria-valuenow={sent}
-            className="h-1.5 overflow-hidden rounded-sm bg-skeleton"
+            className="h-2 overflow-hidden rounded-none bg-skeleton"
           >
-            <div className="h-full rounded-sm bg-passed" style={{ width: `${(100 * sent) / total}%` }} />
+            <div className="h-full rounded-none bg-passed" style={{ width: `${(100 * sent) / total}%` }} />
           </div>
         )}
       </div>
