@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Badge, EditedMark } from './Badge';
 import { Note } from './Note';
 import { StatusChip } from './StatusChip';
+import { buttonClass } from './styles';
 
 describe('chips, flags and notes (Enterprise Light, #122)', () => {
   it('a status chip and a flag read as their words only; their icons are decoration', () => {
@@ -38,5 +39,22 @@ describe('chips, flags and notes (Enterprise Light, #122)', () => {
 
     expect(retry).toHaveBeenCalledOnce();
     expect(screen.getByRole('alert')).toHaveTextContent('โหลดไม่สำเร็จ');
+  });
+
+  it('StatusChip defaults to dot appearance with hidden marker and supports solid urgent appearance', () => {
+    const { container, rerender } = render(<StatusChip status="Overdue" />);
+    expect(container.firstChild).toHaveTextContent('เลยเวลา');
+    expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
+
+    rerender(<StatusChip status="Rework" appearance="solid" />);
+    expect(container.firstChild).toHaveTextContent('ต้องแก้ไข');
+    const icons = container.querySelectorAll('svg');
+    expect(icons.length).toBeGreaterThan(0);
+    for (const icon of icons) expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('buttonClass supports the signal variant for priority actions', () => {
+    expect(buttonClass('signal', 'desk')).toContain('bg-signal-text');
   });
 });

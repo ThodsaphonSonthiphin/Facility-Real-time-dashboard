@@ -98,7 +98,7 @@ export function Modal({
       describedBy={describedBy}
       role={role}
       onClose={onClose}
-      className={`motion-modal m-auto ${modalWidths[width]} max-w-[calc(100%-2rem)] rounded-lg px-6 py-5 ${scrollBody ? 'max-h-[calc(100dvh-2rem)] overflow-hidden open:flex open:flex-col' : ''}`}
+      className={`motion-modal m-auto ${modalWidths[width]} max-w-[calc(100%-2rem)] rounded-none px-6 py-5 ${scrollBody ? 'max-h-[calc(100dvh-2rem)] overflow-hidden open:flex open:flex-col' : ''}`}
     >
       {children}
     </DialogFrame>
@@ -107,7 +107,7 @@ export function Modal({
 
 /**
  * A bottom-anchored sheet for phone actions (e.g. CheckInPage's secondary actions): docked to the viewport bottom
- * with rounded top corners, a handle indicator, and safe-area bottom padding.
+ * with sharp corners, a handle indicator, and safe-area bottom padding.
  */
 export function Sheet({ labelledBy, describedBy, role, onClose, children }: DialogProps) {
   return (
@@ -116,10 +116,10 @@ export function Sheet({ labelledBy, describedBy, role, onClose, children }: Dial
       describedBy={describedBy}
       role={role}
       onClose={onClose}
-      className="motion-sheet mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-mobile overflow-y-auto rounded-t-lg px-6 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+      className="motion-sheet mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-mobile overflow-y-auto rounded-none px-6 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
     >
       <div aria-hidden="true" className="-mx-6 -mt-5 mb-5 flex justify-center pt-2.5">
-        <span className="h-1 w-10 rounded-sm bg-border" />
+        <span className="h-1 w-10 rounded-none bg-border" />
       </div>
       {children}
     </DialogFrame>

@@ -47,12 +47,12 @@ export function KpiCard({
 
   return (
     <Tag
-      className={`flex flex-col gap-2 rounded-lg border border-border bg-surface p-4 ${className ?? ''}`}
+      className={`flex flex-col gap-2 rounded-none border border-border bg-surface p-4 ${className ?? ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-xs font-semibold text-text-2">{label}</div>
-          <div className="mt-1 text-2xl/tight font-bold text-text tabular-nums">
+          <div className="mt-1 font-mono text-2xl/tight font-bold text-text tabular-nums">
             {formattedValue}
             {unit ? (
               <>
@@ -72,9 +72,9 @@ export function KpiCard({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={clampedProgress}
-            className="h-2 flex-1 overflow-hidden rounded-sm bg-skeleton"
+            className="h-1.5 flex-1 overflow-hidden rounded-none bg-skeleton"
           >
-            <div className={`h-full rounded-sm ${progressFillClass[tone]}`} style={{ width: `${clampedProgress}%` }} />
+            <div className={`h-full rounded-none ${progressFillClass[tone]}`} style={{ width: `${clampedProgress}%` }} />
           </div>
           <span aria-hidden="true" className={`text-xs font-bold tabular-nums ${progressTextClass[tone]}`}>
             {clampedProgress}%

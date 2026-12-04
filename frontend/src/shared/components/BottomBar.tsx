@@ -12,7 +12,7 @@ export function BottomBar({ children, stacked = false }: { children: ReactNode; 
       className={
         stacked
           ? 'flex flex-col gap-2 border-t border-border bg-surface px-4 py-3 print:hidden'
-          : 'sticky bottom-0 -mx-4 mt-auto -mb-[max(24px,env(safe-area-inset-bottom))] flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] print:hidden'
+          : 'sticky bottom-0 -mx-4 mt-auto -mb-[max(24px,env(safe-area-inset-bottom))] flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-bottom-bar print:hidden'
       }
     >
       {children}

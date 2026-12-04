@@ -60,8 +60,9 @@ export function Table({
           `w-full ${minWidth} border-collapse text-sm ` +
           '[:where(&_td,&_th)]:border-b [:where(&_td,&_th)]:border-border [:where(&_td,&_th)]:px-3 ' +
           '[:where(&_td,&_th)]:py-2.5 [:where(&_td,&_th)]:text-left [:where(&_td,&_th)]:align-middle ' +
-          '[:where(&_td)]:h-11 [:where(&_thead_th)]:bg-surface-2 [:where(&_thead_th)]:text-xs ' +
-          '[:where(&_thead_th)]:font-semibold [:where(&_thead_th)]:text-text-2 [:where(&_tbody_tr:last-child>*)]:border-b-0'
+          '[:where(&_td)]:h-11 [:where(&_thead_th)]:bg-bg [:where(&_thead_th)]:font-display ' +
+          '[:where(&_thead_th)]:text-xs [:where(&_thead_th)]:font-medium [:where(&_thead_th)]:text-text-2 ' +
+          '[:where(&_tbody_tr:hover)]:bg-row-hover [:where(&_tbody_tr:last-child>*)]:border-b-0'
         }
       >
         {children}
@@ -72,7 +73,7 @@ export function Table({
     return table;
   }
   return (
-    <div className={framed ? 'overflow-hidden rounded-lg border border-border bg-surface' : undefined}>
+    <div className={framed ? 'overflow-hidden rounded-none border border-border bg-surface' : undefined}>
       {table}
       {footer && <div className="border-t border-border">{footer}</div>}
     </div>

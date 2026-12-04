@@ -34,11 +34,11 @@ export function ResultScreen({ tone, icon, title, children, bottom }: ResultScre
       <div className={`h-[max(8px,env(safe-area-inset-top))] shrink-0 ${look.band}`} />
       <main className="flex flex-1 flex-col items-center gap-4 px-6 pt-10 pb-6 text-center">
         <span className={`mt-4 flex size-28 items-center justify-center rounded-full ${look.circle}`}>{icon}</span>
-        <h1 className={`text-3xl font-bold ${look.title}`}>{title}</h1>
+        <h1 className={`font-display text-3xl font-bold ${look.title}`}>{title}</h1>
         {children}
       </main>
       {bottom && (
-        <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] print:hidden">
+        <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-bottom-bar print:hidden">
           {bottom}
         </div>
       )}

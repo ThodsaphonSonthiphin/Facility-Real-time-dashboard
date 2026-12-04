@@ -29,7 +29,7 @@ export const statusText: Record<PointStatus, string> = {
   OffHours: 'text-idle',
 };
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'dangerSolid' | 'link' | 'add';
+export type ButtonVariant = 'primary' | 'signal' | 'secondary' | 'danger' | 'dangerSolid' | 'link' | 'add';
 /** phone: 48 px; main: the phone page's one main action, 56 px and full width; desk: the Admin pages, 36 px; adaptive: 48 px mobile / 36 px from sm (640 px). */
 export type ButtonSize = 'phone' | 'main' | 'desk' | 'adaptive';
 /** code: the phone's 56 px field for an employee ID or a phone number, with big digits (the design file's Login); adaptive: 48 px mobile / 36 px from sm (640 px). */
@@ -38,18 +38,19 @@ export type InputSize = 'phone' | 'desk' | 'adaptive' | 'code';
 /** The keyboard focus ring of every control (MASTER.md: visible focus on every control). */
 export const focusRing = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-// The design file's button (Enterprise Light, DesignSystem): 6 px corners. Hover is written `not-disabled:`, not
-// `enabled:`, because a Link styled as a button is never :enabled. Subtle 2% press scale & GPU/color transition per facility-0229.
-const buttonBase = `inline-flex items-center justify-center rounded-md border cursor-pointer transition-[color,background-color,border-color,transform] duration-150 not-disabled:active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${focusRing} disabled:cursor-not-allowed`;
+// Showroom Minimal button (facility-0242, 0244, 0245): sharp corners, Anuphan display type. Hover is written
+// `not-disabled:`, not `enabled:`, because a Link styled as a button is never :enabled. Subtle 2% press scale & GPU/color transition per facility-0229.
+const buttonBase = `inline-flex items-center justify-center font-display rounded-none border cursor-pointer transition-[color,background-color,border-color,transform] duration-150 not-disabled:active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${focusRing} disabled:cursor-not-allowed`;
 
 /** One that cannot be pressed is a grey box with grey words, not a faded one (the design file's กดไม่ได้). */
 const greyWhenDisabled = 'disabled:border-border disabled:bg-border disabled:text-text-2';
 
-// Blue means "can be pressed" (facility-0087 rule 2). danger confirms what cannot be undone: the error note's red as
-// text and border on white, never a status colour (owner, 2026-10-22). link is the design file's text button: accent
-// words and no underline; when it cannot be pressed only its words go grey
+// Ink is the primary CTA, Signal Orange marks urgent priority CTAs (facility-0242). danger confirms what cannot be
+// undone: the error note's red as text and border on white, never a status colour (owner, 2026-10-22). link is the
+// text button: accent words and no underline; when it cannot be pressed only its words go grey.
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: `border-accent bg-accent text-on-accent no-underline not-disabled:hover:border-accent-hover not-disabled:hover:bg-accent-hover ${greyWhenDisabled}`,
+  signal: `border-signal-text bg-signal-text text-on-accent no-underline not-disabled:hover:border-signal-hover not-disabled:hover:bg-signal-hover ${greyWhenDisabled}`,
   secondary: `border-border-control bg-surface text-text no-underline not-disabled:hover:border-accent ${greyWhenDisabled}`,
   add: `border-dashed border-border-control bg-surface text-accent no-underline not-disabled:hover:border-accent ${greyWhenDisabled}`,
   danger: `border-rework bg-surface text-rework no-underline not-disabled:hover:bg-rework-bg ${greyWhenDisabled}`,
@@ -81,10 +82,10 @@ export function buttonClass(variant: ButtonVariant = 'secondary', size: ButtonSi
   return `${buttonBase} ${buttonVariants[variant]} ${buttonSizes[size]} ${padding}`;
 }
 
-// The design file's field: 6 px corners; a wrong answer (`aria-invalid`) has a 2 px red border; one that cannot be used
+// Sharp field (facility-0245); a wrong answer (`aria-invalid`) has a 2 px red border; one that cannot be used
 // is grey with grey words, not faded (DesignSystem, Form)
 const inputBase =
-  `rounded-md border border-border-control bg-surface text-text ${focusRing} ` +
+  `rounded-none border border-border-control bg-surface text-text ${focusRing} ` +
   'aria-invalid:border-2 aria-invalid:border-rework disabled:border-border disabled:bg-bg disabled:text-text-2';
 
 // 22 px is the design file's digit size for the code field; no token describes it
@@ -119,12 +120,12 @@ export function textAreaClass(size: InputSize = 'phone'): string {
  * of a few choices in one frame is `Segmented`, a page's views are `Tabs`.
  */
 export const toggleClass =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-border-control bg-surface px-3 text-text sm:min-h-9 ' +
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-none border border-border-control bg-surface px-3 font-display text-text sm:min-h-9 ' +
   'ring-accent ring-inset enabled:hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-subtle ' +
   `aria-pressed:ring-1 disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
 
 /** A text link. */
-export const linkClass = `text-accent underline hover:text-accent-hover ${focusRing}`;
+export const linkClass = `text-text underline decoration-border-control underline-offset-4 hover:decoration-text ${focusRing}`;
 
 /**
  * A text link inside a sentence on a phone page: its tap area is 48 px high, but its words and the lines around them stay
@@ -156,9 +157,9 @@ const noteBoxTones: Record<NoteTone, string> = {
   error: 'border-rework-border bg-rework-bg text-text',
 };
 
-/** A note box's frame and colours: 12/16 padding, 6 px corners. */
+/** A note box's frame and colours: 12/16 padding, sharp corners. */
 export function noteClass(tone: NoteTone): string {
-  return `rounded-md border px-4 py-3 ${noteBoxTones[tone]}`;
+  return `rounded-none border px-4 py-3 ${noteBoxTones[tone]}`;
 }
 
 /**
@@ -174,11 +175,11 @@ export const tableCell = {
 } as const;
 
 /** The white box with a thin border that Panel and Facts share. */
-export const boxClass = 'rounded-lg border border-border bg-surface px-4 py-3.5';
+export const boxClass = 'rounded-none border border-border bg-surface px-4 py-3.5';
 
 /** The full-page message of StatusScreen and CrashScreen. */
 export const statusScreenClass = {
   main: 'mx-auto flex min-h-svh max-w-mobile flex-col justify-center gap-3 px-5 py-12 text-center text-base text-text',
-  card: 'flex flex-col gap-4 rounded-lg border border-border bg-surface p-6',
+  card: 'flex flex-col gap-4 rounded-none border border-border bg-surface p-6',
   title: 'text-xl font-bold',
 };
