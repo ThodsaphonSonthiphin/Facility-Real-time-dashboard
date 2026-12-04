@@ -22,6 +22,7 @@ export function OverviewPage() {
   return (
     <main className="motion-view flex min-w-0 flex-col gap-5 text-sm text-text sm:gap-6">
       <AdminPageHeader
+        kicker="01 / EXECUTIVE OVERVIEW"
         title="ภาพรวมการดูแลพื้นที่"
         titleSize="prominent"
         subtitle={model.periodText}
@@ -46,7 +47,7 @@ export function OverviewPage() {
           <section
             role="region"
             aria-label="ตัวกรองภาพรวม"
-            className="grid grid-cols-1 items-start gap-3 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-between"
+            className="grid grid-cols-1 items-start gap-3 rounded-none border border-border bg-surface p-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-between"
           >
             <div className="contents lg:flex lg:flex-wrap lg:items-start lg:gap-3">
               <div className="flex min-w-0 flex-col gap-1">
@@ -139,8 +140,10 @@ export function OverviewPage() {
 
           {model.response && (
             <>
-              <section aria-labelledby="overview-shift-summary" className="rounded-lg border border-border bg-surface">
-                <h2 id="overview-shift-summary" className="px-4 pt-4 text-lg font-bold">สรุปผลของกะ</h2>
+              <section aria-labelledby="overview-shift-summary" className="rounded-none border border-border bg-surface">
+                <h2 id="overview-shift-summary" className="border-b border-border px-5 py-3 font-display text-sm font-semibold">
+                  สรุปผลของกะ
+                </h2>
                 <div className="grid min-w-0 grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
                   {model.panels.map((panel) => (
                     <CoveragePanel key={panel.title} {...panel} onGroup={model.onGroup} />

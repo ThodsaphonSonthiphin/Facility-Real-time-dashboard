@@ -219,4 +219,17 @@ describe('AdminLoginPage (D0)', () => {
     expect(router.state.location.pathname).toBe('/login/admin');
     expect(router.state.location.state).toMatchObject({ from: { pathname: '/my-work' } });
   });
+
+  it('renders the split editorial panel without duplicating the main h1 or version text (facility-0246)', async () => {
+    fakeServer(noSession);
+    await renderApp('/login/admin');
+
+    const editorial = screen.getByRole('complementary', { name: 'ภาพรวมระบบ' });
+    expect(editorial).toHaveTextContent('00 / REAL-TIME FACILITY OPERATIONS');
+    expect(editorial).toHaveTextContent('มาตรฐานใหม่แห่งการบริหารงานความสะอาดอาคาร');
+    expect(editorial).toHaveTextContent('กะเช้า 07:00–19:00 · กะดึก 19:00–07:00');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: 'แอดมินเข้าสู่ระบบ' })).toBeInTheDocument();
+    expect(screen.getByText(/^เวอร์ชัน /)).toBeInTheDocument();
+  });
 });

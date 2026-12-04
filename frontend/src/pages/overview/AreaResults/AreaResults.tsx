@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Minus, RotateCcw, Users } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from 'react-router';
 import { Table } from '../../../shared/components/Boxes';
 import { Button } from '../../../shared/components/Button';
@@ -17,10 +17,12 @@ const badgeTones: Record<AreaResultBadge['tone'], string> = {
   idle: 'border-idle-border bg-idle-bg text-idle',
 };
 
-const entryIcons: Record<'passed' | 'pending' | 'overdue', typeof Check> = {
-  passed: Check,
-  pending: Users,
-  overdue: Clock,
+const entryDotTones: Record<AreaResultBadge['tone'], string> = {
+  passed: 'bg-passed',
+  pending: 'bg-pending',
+  overdue: 'bg-signal',
+  rework: 'bg-rework',
+  idle: 'bg-idle',
 };
 
 /** Paginated Area results matching the active group, rendered inside a self-scrolling shared Table. */
@@ -38,7 +40,7 @@ export function AreaResults({
   return (
     <section
       aria-labelledby="overview-results-heading"
-      className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-surface p-4"
+      className="flex min-w-0 flex-col gap-3 rounded-none border border-border bg-surface p-4"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="overview-results-heading" className="text-lg font-bold">
@@ -58,7 +60,7 @@ export function AreaResults({
       )}
       <div
         aria-busy={updating || undefined}
-        className={`motion-safe:transition-colors duration-150${updating ? ' rounded-md bg-surface-2' : ''}`}
+        className={`motion-safe:transition-colors duration-150${updating ? ' rounded-none bg-surface-2' : ''}`}
       >
         {rows.length === 0 && emptyState ? (
           emptyState.kind === 'empty' ? (
@@ -114,76 +116,74 @@ export function AreaResults({
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
-                const EntryIcon =
-                  row.entryBadge.tone === 'passed' || row.entryBadge.tone === 'pending' || row.entryBadge.tone === 'overdue'
-                    ? entryIcons[row.entryBadge.tone]
-                    : Minus;
-                return (
-                  <tr key={row.areaId}>
-                    <th scope="row" className="font-semibold">
-                      <div>{`${row.code} · ${row.name}`}</div>
-                      {row.originsIncomplete && (
-                        <span className="mt-1 inline-flex items-center gap-1 rounded-sm border border-overdue-border bg-overdue-bg px-1.5 py-0.5 text-xs font-semibold text-overdue">
-                          <RotateCcw aria-hidden="true" className="size-3 shrink-0" />
-                          ข้อมูลจับคู่รอบไม่ครบ
-                        </span>
-                      )}
-                    </th>
-                    <td>{row.buildingText}</td>
-                    <td>
-                      <div className="flex flex-wrap items-center gap-1.5">
+              {rows.map((row) => (
+                <tr key={row.areaId}>
+                  <th scope="row">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-mono text-xs font-bold text-text-2">{row.code}</span>
+                      <span className="font-medium text-text">{row.name}</span>
+                    </div>
+                    {row.originsIncomplete && (
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-none border border-overdue-border bg-overdue-bg px-1.5 py-0.5 text-xs font-semibold text-overdue">
+                        <RotateCcw aria-hidden="true" className="size-3 shrink-0" />
+                        ข้อมูลจับคู่รอบไม่ครบ
+                      </span>
+                    )}
+                  </th>
+                  <td>{row.buildingText}</td>
+                  <td>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex min-h-6 items-center gap-1.5 font-display text-xs font-medium whitespace-nowrap text-text">
                         <span
-                          className={`inline-flex min-h-6 items-center gap-1 rounded-md border px-2 text-xs font-semibold whitespace-nowrap ${badgeTones[row.entryBadge.tone]}`}
+                          aria-hidden="true"
+                          className={`size-2 shrink-0 rounded-full ${entryDotTones[row.entryBadge.tone]}`}
+                        />
+                        {row.entryBadge.label}
+                      </span>
+                      {row.reasonBadges.map((reason, idx) => (
+                        <span
+                          key={`${reason.label}:${idx}`}
+                          className={`inline-flex min-h-6 items-center rounded-none border px-2 text-xs font-semibold whitespace-nowrap ${badgeTones[reason.tone]}`}
                         >
-                          <EntryIcon aria-hidden="true" className="size-4 shrink-0" />
-                          {row.entryBadge.label}
+                          {reason.label}
                         </span>
-                        {row.reasonBadges.map((reason, idx) => (
-                          <span
-                            key={`${reason.label}:${idx}`}
-                            className={`inline-flex min-h-6 items-center rounded-sm border px-2 text-xs font-semibold whitespace-nowrap ${badgeTones[reason.tone]}`}
-                          >
-                            {reason.label}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="tabular-nums">{row.pointsText}</td>
-                    <td className={tableCell.actions}>
-                      <div className="flex flex-col items-end gap-1">
-                        <Link
-                          to={row.href}
-                          data-tap=""
-                          aria-label={row.viewAriaLabel}
-                          className={buttonClass('secondary', 'desk')}
-                        >
-                          ดูพื้นที่
-                          <ArrowRight aria-hidden="true" className="size-4" />
-                        </Link>
-                        {row.singleRoundLabel && (
-                          <span className="text-xs text-text-2">{row.singleRoundLabel}</span>
-                        )}
-                        {row.roundLinks.length > 0 && (
-                          <div className="flex flex-wrap justify-end gap-x-3 gap-y-1">
-                            {row.roundLinks.map((roundLink) => (
-                              <Link
-                                key={roundLink.key}
-                                to={roundLink.href}
-                                data-tap=""
-                                aria-label={roundLink.ariaLabel}
-                                className={buttonClass('link', 'desk')}
-                              >
-                                {roundLink.label}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
+                      ))}
+                    </div>
+                  </td>
+                  <td className="tabular-nums">{row.pointsText}</td>
+                  <td className={tableCell.actions}>
+                    <div className="flex flex-col items-end gap-1">
+                      <Link
+                        to={row.href}
+                        data-tap=""
+                        aria-label={row.viewAriaLabel}
+                        className={buttonClass('secondary', 'desk')}
+                      >
+                        ดูพื้นที่
+                        <ArrowRight aria-hidden="true" className="size-4" />
+                      </Link>
+                      {row.singleRoundLabel && (
+                        <span className="text-xs text-text-2">{row.singleRoundLabel}</span>
+                      )}
+                      {row.roundLinks.length > 0 && (
+                        <div className="flex flex-wrap justify-end gap-x-3 gap-y-1">
+                          {row.roundLinks.map((roundLink) => (
+                            <Link
+                              key={roundLink.key}
+                              to={roundLink.href}
+                              data-tap=""
+                              aria-label={roundLink.ariaLabel}
+                              className={buttonClass('link', 'desk')}
+                            >
+                              {roundLink.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </Table>
         )}
