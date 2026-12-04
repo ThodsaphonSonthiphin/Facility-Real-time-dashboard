@@ -1,72 +1,77 @@
 /*
  * facility-0086: Tailwind 4 with its preflight. This is the only CSS file in the frontend: tokens, base rules, @page and
- * the tap animation; every page styles itself with utilities.
+ * the tap/motion animations; every page styles itself with utilities.
  */
 @import 'tailwindcss';
 
 /*
- * Professional Enterprise Light (#121, facility-0087 as amended), from docs/design/enterprise-light/design-tokens.css and
- * documented in design-system/janitorial/MASTER.md: when the two disagree, this block is right and MASTER.md is fixed in
- * the same change. Tailwind's own colours, sizes, radii and fonts are cleared, so only these names exist as utilities
- * (bg-accent, text-text-2, rounded-md, …), never bg-blue-600.
+ * Showroom Minimal (facility-0242..0246), documented in design-system/janitorial/MASTER.md: when the two disagree,
+ * this block is right and MASTER.md is fixed in the same change. Tailwind's own colours, sizes, radii, shadows and
+ * fonts are cleared, so only registered utilities exist.
  */
 @theme {
   --color-*: initial;
   --text-*: initial;
   --radius-*: initial;
   --font-*: initial;
+  --shadow-*: initial;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif;
-  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  /* Tri-font system (facility-0244): self-hosted via @fontsource */
+  --font-display: 'Anuphan', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+  --font-sans: 'IBM Plex Sans Thai Looped', system-ui, -apple-system, 'Segoe UI', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Neutral */
-  --color-bg: #f4f6f8;
+  /* Swiss Hairline Neutral Palette (facility-0242) */
+  --color-bg: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-2: #f9fafb; /* table heads, rows that are off */
-  --color-skeleton: #e9edf1;
-  --color-text: #202936; /* 14.5:1 on surface */
-  --color-text-2: #667085; /* 4.8:1 on surface: secondary text */
-  --color-text-3: #344054; /* menu items not chosen */
-  --color-border: #e0e5eb; /* dividers only */
-  --color-border-control: #858f9e; /* 3.3:1: control borders need 3:1 (#78) */
-  /* The page behind a Modal or Drawer (DESIGN_SPEC §5); not in design-tokens.css, which writes it inline */
-  --color-backdrop: rgb(16 24 40 / 0.45);
+  --color-surface-2: #f4f4f5;      /* table heads, selected sidebar nav, inactive rows */
+  --color-row-hover: #f8f8fa;      /* subtle table row hover */
+  --color-skeleton: #e4e4e7;       /* loading boxes, meter tracks */
+  --color-text: #09090b;           /* 19.8:1 on surface */
+  --color-text-2: #52525b;         /* 7.5:1 on surface */
+  --color-text-3: #3f3f46;         /* 10.4:1 on surface: unselected menu items */
+  --color-border: #e4e4e7;         /* 1px hairline dividers and frames */
+  --color-border-control: #85858f; /* >= 3.6:1 control outlines */
+  --color-ink-surface: #09090b;    /* Admin Login editorial rail & urgent NextJob banner */
+  --color-ink-border: #27272a;     /* dividers inside dark ink surfaces */
+  --color-ink-muted: #a1a1aa;      /* secondary copy on dark ink surfaces (7.9:1) */
+  --color-backdrop: rgb(9 9 11 / 0.45);
 
-  /* Accent: only what can be pressed (rule 2) */
-  --color-accent: #2457c5; /* 6.5:1 */
-  --color-accent-hover: #1d4aa8;
-  --color-accent-subtle: #eef3fc; /* the chosen menu item or answer */
-  /* Text on a filled accent or status colour; not in the design file, which writes white */
-  --color-on-accent: #ffffff;
+  /* Primary Action (Ink) & Signal Orange Accent (facility-0242) */
+  --color-accent: #09090b;         /* primary CTA, focus ring (19.8:1) */
+  --color-accent-hover: #27272a;   /* 14.6:1 */
+  --color-accent-subtle: #f4f4f5;  /* selected toggle/segmented/choice tile */
+  --color-on-accent: #ffffff;      /* text on ink, signal-text, danger, or solid status fills */
+  --color-signal: #ea580c;         /* UI-only non-text: Signal Square, 1.5px urgent borders, active rails, bars (3.57:1 >= 3:1) */
+  --color-signal-text: #c2410c;    /* text & filled signal button background with white text (5.17:1 >= 4.5:1) */
+  --color-signal-hover: #9a3412;   /* 7.4:1 */
+  --color-signal-bg: #fff7ed;
+  --color-signal-border: #fed7aa;
 
-  /*
-   * Status, always with its words and icon (rule 3). Notes reuse them: error = rework, warning = overdue,
-   * success = passed, info = pending (the design file's DesignSystem page).
-   */
-  --color-rework: #b42318;
-  --color-rework-bg: #fef3f2;
-  --color-rework-border: #f6c9c4;
-  --color-rework-strong: #912018;
-  --color-overdue: #b45309;
-  --color-overdue-bg: #fef6ec;
-  --color-overdue-border: #f5d6b0;
-  --color-overdue-strong: #8a3f06;
-  --color-pending: #0b6e8a;
-  --color-pending-bg: #ebf6fa;
-  --color-pending-border: #b4dce8;
-  --color-passed: #16803c;
-  --color-passed-bg: #edf7f0;
-  --color-passed-border: #b9dfc6;
-  --color-passed-strong: #0f5c2b;
-  /* ยังไม่ทำ, ยังไม่ถึงรอบ, นอกเวลา: nothing to do (facility-0087 rule 3) */
-  --color-idle: #5b6474;
-  --color-idle-bg: #f2f4f7;
-  --color-idle-border: #e0e5eb;
+  /* Status tokens (facility-0047, always paired with Thai words) */
+  --color-rework: #dc2626;
+  --color-rework-bg: #fef2f2;
+  --color-rework-border: #fecaca;
+  --color-rework-strong: #b91c1c;
+  --color-overdue: #c2410c;
+  --color-overdue-bg: #fff7ed;
+  --color-overdue-border: #fed7aa;
+  --color-overdue-strong: #9a3412;
+  --color-pending: #0f766e;
+  --color-pending-bg: #f0fdfa;
+  --color-pending-border: #99f6e4;
+  --color-passed: #047857;
+  --color-passed-bg: #ecfdf5;
+  --color-passed-border: #a7f3d0;
+  --color-passed-strong: #065f46;
+  --color-idle: #52525b;
+  --color-idle-bg: #f4f4f5;
+  --color-idle-border: #e4e4e7;
   --color-break: #6941c6;
   --color-break-bg: #f4f1fb;
   --color-break-border: #d9cff2;
 
-  /* Phone body is text-base (16px, owner 2026-10-29), Admin body text-sm (14px); nothing below text-xs (13px). */
+  /* Fixed 7-step scale: phone body 16px, Admin body 14px, floor 13px */
   --text-xs: 13px;
   --text-xs--line-height: 1.5;
   --text-sm: 14px;
@@ -82,11 +87,7 @@
   --text-3xl: 30px;
   --text-3xl--line-height: 1.3;
 
-  /*
-   * The printed QR sign (D5) keeps the old layout, so signs already on the walls and new ones match (facility-0087
-   * rule 8). For the sign and its sheet only, never another page. The sizes are in points and below the 13 px floor
-   * on purpose.
-   */
+  /* Printed QR sign (D5) unchanged per facility-0087 rule 8 */
   --color-sign-ink: #000000;
   --color-sign-soft: #333333;
   --color-sign-cut: #9aa3a4;
@@ -104,25 +105,22 @@
 
   --spacing: 4px;
 
-  --radius-sm: 4px; /* small badges */
-  --radius-md: 6px; /* buttons, inputs, chips */
-  --radius-lg: 8px; /* cards, tables, dialogs */
+  /* Sharp Showroom geometry (facility-0245): 0px default, 4px only for compact nav pills/small controls */
+  --radius-sm: 4px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 
-  /* Dialogs, drawers, and floating overlays only */
-  --shadow-*: initial;
-  --shadow-overlay: 0 12px 32px rgb(16 24 40 / 0.18);
+  /* Functional shadows only (resting cards have no shadow) */
+  --shadow-overlay: 0 12px 32px rgb(9 9 11 / 0.18);
+  --shadow-bottom-bar: 0 -2px 8px rgb(9 9 11 / 0.06);
+  --shadow-print-preview: 0 4px 14px rgb(9 9 11 / 0.08);
 
   --container-mobile: 480px;
   --container-content: 1216px;
   --container-sidebar: 240px;
 }
 
-/*
- * Base rules sit in the base layer, after preflight and below the utilities, so a utility always wins. Preflight
- * already zeroes margins, sets the font from --font-sans and makes `font: inherit` on controls.
- */
 @layer base {
-  /* The keyboard focus of anything that has none of its own (rule 7); components keep their focusRing */
   :focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
@@ -136,6 +134,20 @@
     min-height: 100vh;
     background: var(--color-bg);
     color: var(--color-text);
+    font-size-adjust: from-font;
+  }
+
+  @supports not (font-size-adjust: from-font) {
+    body {
+      line-height: 1.55;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 
   #root {
