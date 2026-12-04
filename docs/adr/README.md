@@ -1,8 +1,18 @@
 # ADR reading guide — current decisions
 
-ทบทวน 23 พ.ย. 2026 เทียบ `master` (`d4d3e08`, PR #163) และ [handoff](../handoff.md) เลข ADR ล่าสุดคือ **facility-0241** เอกสารนี้เป็นทางเข้าอ่าน ADR ไม่ใช่การตัดสินใจใหม่
+ทบทวน 4 ธ.ค. 2026 (เพิ่ม Showroom Minimal `facility-0242`–`0246` บนฐาน `master` `d4d3e08`, PR #163) และ [handoff](../handoff.md) เลข ADR ล่าสุดคือ **facility-0246** เอกสารนี้เป็นทางเข้าอ่าน ADR ไม่ใช่การตัดสินใจใหม่
 
 อ่าน amendment ที่ใหม่กว่าด้วยเสมอ ADR เก่าเก็บทางเลือกและเหตุผลในวันนั้นไว้ ข้อความเดิมที่ถูกแทนที่ไม่ใช่ backlog ปัจจุบัน หากขัดกับ wireframe/แผนเก่า ให้ยึด ADR และ amendment ที่ยังมีผล
+
+## Showroom Minimal Frontend Redesign — 4 ธ.ค. 2026
+
+| เรื่อง | ข้อตกลงและจุดเข้าอ่าน |
+|---|---|
+| เปลี่ยนธีมสีเป็น Showroom Minimal (ปุ่มหลักสีหมึกดำ `#09090B` + Signal Orange `#EA580C` / `#C2410C` แทนกฎสีน้ำเงินเดิมใน 0087) | [0242](facility-0242-showroom-minimal-ink-and-signal-orange-palette.md) |
+| คง Sidebar ซ้าย 240 px 3 กลุ่มของ Admin พร้อมปรับหน้าตาเป็น Showroom Minimal และแถบซ้ายสีส้ม | [0243](facility-0243-admin-sidebar-retained-in-showroom-minimal.md) |
+| ใช้ระบบฟอนต์ 3 ตระกูลแบบ Self-hosted (`Anuphan`, `IBM Plex Sans Thai Looped`, `JetBrains Mono`) ผ่าน `@fontsource` แทน device font ใน 0072 | [0244](facility-0244-self-hosted-tri-font-showroom-system.md) |
+| รูปแบบ `StatusChip` แบบจุดคู่ข้อความในตาราง, ป้ายสีทึบในงานเร่งด่วนมือถือ, และมุมคม `0 px` (`4 px` เฉพาะ nav pill / ปุ่มรองเล็ก) | [0245](facility-0245-showroom-status-dots-urgent-solid-and-sharp-corners.md) |
+| ขอบเขตการยกระดับ Layout ระดับหน้า 4 จุดหลัก (Overview, `/login/admin` split editorial, Cleaner NextJob + Check-in strip, Supervisor FilterTile + ContextBar) และคงป้ายพิมพ์ D5 | [0246](facility-0246-showroom-page-level-redesign-scope.md) |
 
 ## UX/UI, Overview, Retention & Supervisor Scheduling — 19–23 พ.ย. 2026
 
@@ -116,7 +126,7 @@
 | GPS และป้าย | [0007](facility-0007-scan-flow-native-camera.md), [0035](facility-0035-per-building-check-in-gps-flag-not-block.md), [0036](facility-0036-check-in-requires-location-permission.md), [0037](facility-0037-gps-for-every-scan-replaces-nfc.md), [0038](facility-0038-default-radius-50m-per-sign.md), [0059](facility-0059-qr-token-only-from-the-sign.md), [0060](facility-0060-admin-gets-qr-token-from-points-page-only.md) | อ่าน GPS ทุกการสแกน; ไกลป้ายติดธง ไม่บล็อก; เปิดหน้าจากป้าย; QR ไม่อยู่บน Dashboard |
 | Pilot / deploy / กู้ Admin | [0043](facility-0043-pilot-scope-one-area.md), [0049](facility-0049-server-reachable-from-internet-over-https.md), [0067](facility-0067-api-serves-frontend-from-one-origin.md), [0092](facility-0092-first-admin-from-server-settings.md), [0093](facility-0093-safe-start-and-deploy-guide.md), [0106](facility-0106-security-headers-set-by-the-app.md) | 1 Area; fixed public HTTPS; API เสิร์ฟ frontend หรือแยก Vercel (`frontend/vercel.json`) |
 | ข้อมูลและ Excel | [0053](facility-0053-excel-export-instead-of-report-pages.md), [0055](facility-0055-data-retention-and-pdpa-before-production.md), [0056](facility-0056-accounts-created-one-by-one-excel-import-before-rollout.md), [0100](facility-0100-admin-pages-follow-approved-design.md) | export ทำแล้วและเลือกหลายตึกได้; import พักไว้; retention รวมเข้า `master` แล้วพร้อมล็อกรองรับ TiDB (0236); PDPA notice ถอนแล้ว |
-| หน้าตาและฟอร์ม | [0063](facility-0063-frontend-css-global-tokens-per-page-files.md), [0086](facility-0086-frontend-styling-with-tailwind.md), [0087](facility-0087-new-look-readable-at-the-sign.md), [0088](facility-0088-icons-from-lucide-react-beside-text.md), [0100](facility-0100-admin-pages-follow-approved-design.md), [0101](facility-0101-admin-forms-and-confirmations-follow-approved-design.md) | 0086 แทน CSS ต่อหน้า; Tailwind 4 / Enterprise Light; nested forms/confirmations ตามแบบที่อนุมัติ |
+| หน้าตาและฟอร์ม | [0063](facility-0063-frontend-css-global-tokens-per-page-files.md), [0086](facility-0086-frontend-styling-with-tailwind.md), [0087](facility-0087-new-look-readable-at-the-sign.md), [0088](facility-0088-icons-from-lucide-react-beside-text.md), [0100](facility-0100-admin-pages-follow-approved-design.md), [0101](facility-0101-admin-forms-and-confirmations-follow-approved-design.md), [0242](facility-0242-showroom-minimal-ink-and-signal-orange-palette.md)–[0246](facility-0246-showroom-page-level-redesign-scope.md) | 0086 แทน CSS ต่อหน้า; Tailwind 4 / Showroom Minimal (แทน Enterprise Light และ device font ใน 0072/0087 แต่คงป้ายพิมพ์ D5); nested forms/confirmations ตามแบบที่อนุมัติ |
 | Server Log | [0095](facility-0095-logging-scope-security-events-and-errors.md), [0096](facility-0096-server-log-read-from-journal-only.md), [0097](facility-0097-server-log-names-account-by-employee-id-never-typed-text.md), [0098](facility-0098-server-log-kept-90-days.md), [0099](facility-0099-server-log-in-its-own-journal-namespace.md), [0103](facility-0103-server-log-written-through-serilog.md), [0104](facility-0104-login-lock-per-login-name-and-ip.md) | ILogger ผ่าน Serilog Console → journal namespace facility; 90 วัน; เพิ่ม normalized IP ใน login logs |
 | E2E | [0094](facility-0094-playwright-end-to-end.md), [0102](facility-0102-headed-e2e-datasets.md), [0107](facility-0107-admin-pages-notice-a-lost-link-sooner.md) | unique owned DB/user ต่อรอบ; private publish; Chromium/WebKit/Firefox ตามคู่มือ E2E |
 
@@ -136,7 +146,7 @@
 - 0003 Wi-Fi/HTTP ถูก 0049 แทนสำหรับระบบจริง; ใช้ localhost/Vite ได้ตอนพัฒนา
 - 0005 และ 0042 ต้องอ่านต่อถึง 0046–0047: ไม่ใช้ countdown interval และ Issue ไม่ใช่สถานะหลักของการ์ดแล้ว
 - 0033 pilot ตึก A / 12 จุดถูก 0043 แทนด้วย 1 Area / อย่างน้อย 1 จุด
-- 0063 CSS ต่อหน้าถูก 0086 แทน; UI ล่าสุดคือ Enterprise Light amendment ของ 0087 และ 0100–0101
+- 0063 CSS ต่อหน้าถูก 0086 แทน; UI ล่าสุดคือ Showroom Minimal (`0242`–`0246`) ซึ่งแทนที่กฎสี/มุม/ฟอนต์ของ `0072` และ `0087` (คงป้ายพิมพ์ D5 ตาม `0087` ข้อ 8) พร้อมโครงสร้างหน้า/ฟอร์มตาม `0100`–`0101` และ `0230`
 - 0054 การล็อกทั้งบัญชีถูก 0104 แก้เป็นชื่อ + IP; 0012 การรอ deactivation ครบ 5 นาทีถูก 0105 แก้ ส่วนเปลี่ยนเบอร์/รีเซ็ตรหัสผ่านยังรอ access token ได้ถึง 5 นาที
 - 0055 ถอนเฉพาะงานประกาศ/ใบยินยอมและคุย HR ก่อน production; retention และคำถามเรื่องไฟล์ Excel ยังคงอยู่
 - 0094 fixed E2E database/shared wwwroot ถูก 0102 แก้เป็นทรัพยากรที่สร้างและพิสูจน์เจ้าของแยกต่อรอบ

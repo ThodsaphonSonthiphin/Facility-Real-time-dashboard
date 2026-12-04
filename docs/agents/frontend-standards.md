@@ -1,11 +1,11 @@
 # Frontend Standards
 
-The rules `code-review` checks on any frontend change (its Standards axis). The look itself is described in `design-system/janitorial/MASTER.md`; the decisions behind both are facility-0086, 0087 and 0088.
+The rules `code-review` checks on any frontend change (its Standards axis). The look itself is described in `design-system/janitorial/MASTER.md`; the decisions behind both are facility-0086, 0087, 0088, and 0242–0246.
 
 ## Styling (Tailwind 4, facility-0086)
 
 - Style with Tailwind utility classes. `frontend/src/index.css` is the only CSS file: no per-page or per-component `.css` file.
-- Colours, sizes and radii come from the `@theme` tokens in `frontend/src/index.css`: write `bg-accent`, `text-text-2`, `rounded-md` and so on.
+- Colours, sizes and radii come from the `@theme` tokens in `frontend/src/index.css`: write `bg-accent`, `text-text-2`, `rounded-none` and so on.
   - Never `bg-[var(--color-…)]` for a registered token.
   - Never a raw Tailwind palette class (`bg-blue-600`) or a raw hex in a component.
   - Arbitrary values (`w-[37px]`) only with a comment saying why no token fits.
@@ -23,10 +23,10 @@ The rules `code-review` checks on any frontend change (its Standards axis). The 
 - Font sizes: phone body at least 16 px, Admin body at least 14 px, nothing below 13 px.
 - Targets: phone at least 48 px high, primary phone actions 56 px and full width; Admin at least 36 px.
 - A status is always shown with its words (`StatusChip`), never by colour alone.
-- Blue means "can be pressed". Do not use the accent blue for status or decoration; status colours only for a status.
+- Ink (`--color-accent`, `#09090B`) is the primary action color; Signal Orange (`--color-signal` `#EA580C` for UI marks/borders/rails >= 3:1, `--color-signal-text` `#C2410C` for text and `variant="signal"` CTAs >= 4.5:1) marks brand, kickers, urgent focus, and priority CTAs (`facility-0242`).
 - Every control has a visible focus style and an accessible name; labels are visible, not placeholder-only.
 - Loading, error, empty and disabled states are shown (see MASTER.md).
-- Device font only (facility-0072); never load a web font.
+- Self-hosted tri-font system via `@fontsource` (`Anuphan`, `IBM Plex Sans Thai Looped`, `JetBrains Mono`, `facility-0244`); never load fonts from third-party CDNs.
 
 ## Icons (facility-0088)
 
