@@ -187,8 +187,8 @@ describe('attendance corrections (D2, facility-0051)', () => {
     ]);
     expect(time(form, 'เข้างาน')).toHaveValue('06:52');
     expect(time(form, 'พักเที่ยง')).toHaveValue('');
-    expect(rows[1].className).toMatch(/accent-subtle/);
-    expect(rows[2].className).not.toMatch(/accent-subtle/);
+    expect(rows[1].className).toMatch(/signal-bg/);
+    expect(rows[2].className).not.toMatch(/signal-bg/);
 
     await user.clear(time(form, 'เข้างาน'));
     await user.type(time(form, 'เข้างาน'), '06:58');
@@ -369,7 +369,7 @@ describe('attendance corrections (D2, facility-0051)', () => {
     // The row the link asks for is tinted, so the Admin sees where to type
     const shiftOut = within(form).getByRole('row', { name: /เลิกงาน/ });
     expect(shiftOut).toHaveTextContent(/^เลิกงานไม่ได้ลง/);
-    expect(shiftOut.className).toMatch(/accent-subtle/);
+    expect(shiftOut.className).toMatch(/signal-bg/);
 
     await user.click(within(form).getByRole('button', { name: 'ยกเลิก' }));
 

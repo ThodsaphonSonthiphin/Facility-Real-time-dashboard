@@ -26,7 +26,7 @@ export function PhoneHeader({
         <Link
           to={back.to}
           data-tap=""
-          className={`-ml-2 inline-flex min-h-12 items-center gap-1 self-start px-2 font-semibold text-accent hover:text-accent-hover ${focusRing}`}
+          className={`-ml-2 inline-flex min-h-12 items-center gap-1 self-start px-2 font-display font-semibold text-text underline decoration-border-control underline-offset-4 hover:decoration-text ${focusRing}`}
         >
           <ChevronLeft aria-hidden="true" className="size-5" />
           {back.label}

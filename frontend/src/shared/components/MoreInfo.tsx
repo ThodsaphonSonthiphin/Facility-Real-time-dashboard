@@ -27,10 +27,10 @@ export function MoreInfo({
   return (
     <details className="group max-w-[80ch]">
       <summary
-        className={`inline-flex ${classes.summary} cursor-pointer list-none items-center gap-1.5 rounded-lg text-accent hover:text-accent-hover ${focusRing}`}
+        className={`inline-flex ${classes.summary} cursor-pointer list-none items-center gap-1.5 rounded-none font-display text-text ${focusRing}`}
       >
         <Info aria-hidden="true" className={classes.icon} />
-        <span className="underline">{summary}</span>
+        <span className="underline decoration-border-control underline-offset-4 group-hover:decoration-text">{summary}</span>
       </summary>
       <div className={`flex flex-col gap-1.5 pb-1 text-text-2 ${classes.body}`}>{children}</div>
     </details>

@@ -122,7 +122,7 @@ function AlertRow({ alert, today, noting, onNoting, onNotice }: AlertRowProps) {
 
   return (
     <>
-      <tr className={noting ? '[&>*]:bg-accent-subtle' : alert.reviewed ? '[&>*]:bg-surface-2' : undefined}>
+      <tr className={noting ? '[&>*]:bg-signal-bg' : alert.reviewed ? '[&>*]:bg-surface-2' : undefined}>
         <td className="align-top whitespace-nowrap tabular-nums">{missing ? '–' : formatTime(alert.at)}</td>
         <td className="align-top">
           <span className="flex flex-col">
@@ -192,7 +192,7 @@ function AlertRow({ alert, today, noting, onNoting, onNotice }: AlertRowProps) {
         </td>
       </tr>
       {noting && (
-        <tr className="[&>*]:bg-accent-subtle">
+        <tr className="[&>*]:bg-signal-bg">
           <td colSpan={5} className="px-4 py-3">
             <div className="flex flex-wrap items-end gap-4">
               <div className="flex flex-[1_1_420px] flex-col gap-1">

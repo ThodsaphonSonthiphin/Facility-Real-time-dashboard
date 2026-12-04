@@ -206,7 +206,7 @@ export function CorrectionForm({ board, row, cleaner, initialEvent, unavailableE
                   const isChanged = changed.includes(type);
                   const problem = tried ? problems[type] : undefined;
                   return (
-                    <tr key={type} className={isChanged || type === asked ? '[&>td]:bg-accent-subtle' : undefined}>
+                    <tr key={type} className={isChanged || type === asked ? '[&>td]:bg-signal-bg' : undefined}>
                       <td className="font-semibold">{attendanceEventLabel(type, board.shift)}</td>
                       <td className="text-right whitespace-nowrap tabular-nums">
                         <span className="flex items-center justify-end gap-1.5">

@@ -55,7 +55,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
   add: `border-dashed border-border-control bg-surface text-accent no-underline not-disabled:hover:border-accent ${greyWhenDisabled}`,
   danger: `border-rework bg-surface text-rework no-underline not-disabled:hover:bg-rework-bg ${greyWhenDisabled}`,
   dangerSolid: `border-transparent bg-rework text-on-accent no-underline not-disabled:hover:bg-rework-strong ${greyWhenDisabled}`,
-  link: 'border-transparent bg-transparent text-accent no-underline not-disabled:hover:text-accent-hover disabled:text-text-2',
+  link: 'border-transparent bg-transparent text-text underline decoration-border-control underline-offset-4 not-disabled:hover:decoration-text disabled:text-text-2 disabled:no-underline',
 };
 
 // main: the phone's send or check-in button, 18/700 with a 12 px gap to its icon (the design file's Main page)

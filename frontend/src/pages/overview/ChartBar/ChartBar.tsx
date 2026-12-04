@@ -11,8 +11,8 @@ const fillClass = {
 export function ChartBar({ percent, tone }: ChartBarProps) {
   const width = Math.max(0, Math.min(100, percent));
   return (
-    <span aria-hidden="true" className="block h-3 w-full overflow-hidden rounded-sm bg-skeleton">
-      <span className={`block h-full rounded-sm ${fillClass[tone]}`} style={{ width: `${width}%` }} />
+    <span aria-hidden="true" className="block h-1.5 w-full overflow-hidden rounded-none bg-skeleton">
+      <span className={`block h-full rounded-none ${fillClass[tone]}`} style={{ width: `${width}%` }} />
     </span>
   );
 }

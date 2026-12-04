@@ -18,11 +18,11 @@ export function BuildingComparison({ title, rows, emptyText, onSelect }: Buildin
         </h2>
       </div>
       {rows.length === 0 ? (
-        <p className="rounded-lg border border-border bg-surface p-3 text-text-2">
+        <p className="rounded-none border border-border bg-surface p-3 text-text-2">
           {emptyText ?? 'ไม่มีข้อมูลรายตึก'}
         </p>
       ) : (
-        <ul className="list-none divide-y divide-border rounded-lg border border-border bg-surface px-3">
+        <ul className="list-none divide-y divide-border rounded-none border border-border bg-surface px-3">
           {rows.map((row) => (
             <li key={row.id} className="flex min-w-0 flex-col gap-1 py-3">
               <h3 className="px-2 font-semibold wrap-break-word text-text">{row.label}</h3>
@@ -35,11 +35,11 @@ export function BuildingComparison({ title, rows, emptyText, onSelect }: Buildin
                     aria-pressed={cell.selected}
                     aria-label={cell.ariaLabel}
                     onClick={() => onSelect(row.id, cell.group)}
-                    className={`${plotColumns} min-h-12 w-full min-w-0 cursor-pointer rounded-md px-2 py-1 text-left transition-colors hover:bg-surface-2 aria-pressed:bg-accent-subtle aria-pressed:inset-ring-2 aria-pressed:inset-ring-accent lg:min-h-9 ${focusRing}`}
+                    className={`${plotColumns} min-h-12 w-full min-w-0 cursor-pointer rounded-none px-2 py-1 text-left transition-colors hover:bg-surface-2 aria-pressed:bg-accent-subtle aria-pressed:inset-ring-2 aria-pressed:inset-ring-accent lg:min-h-9 ${focusRing}`}
                   >
                     <span className="font-medium wrap-break-word text-text-3">{cell.label}</span>{' '}
                     {cell.percent !== null && <ChartBar percent={cell.percent} tone={cell.tone} />}
-                    <span className="col-start-3 text-right font-semibold wrap-anywhere text-accent tabular-nums">{cell.text}</span>
+                    <span className="col-start-3 text-right font-mono font-semibold wrap-anywhere text-accent tabular-nums">{cell.text}</span>
                   </button>
                 ))}
                 {row.cells.some((cell) => cell.percent !== null) && (

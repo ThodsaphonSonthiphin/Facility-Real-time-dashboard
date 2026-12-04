@@ -1,6 +1,21 @@
 # Handoff: current status and next steps
 
-Updated 2026-12-04 (Asia/Bangkok). Read this first every session and update it after every task (owner's rule). This repository is public; keep secrets and real personnel data outside it.
+Updated 2026-12-05 (Asia/Bangkok). Read this first every session and update it after every task (owner's rule). This repository is public; keep secrets and real personnel data outside it.
+
+## Post-redesign UI/UX & Accessibility Audit (`feat/showroom-minimal-redesign`, 2026-12-05, Asia/Bangkok)
+
+Completed a full cross-app UI/UX, token-contrast, and `unslop-ui` audit across all 20 feature folders and shared primitives after the Showroom Minimal redesign (`11fd311`), resolving real affordance and state-collision regressions introduced by switching `--color-accent` from blue to monochrome Ink (`#09090B`):
+
+- **Interactive link-button affordance (P0):** Updated `buttonVariants.link` in [styles.ts](../frontend/src/shared/components/styles.ts) from `text-accent no-underline` (which became indistinguishable from plain `#09090B` body text) to `text-text underline decoration-border-control underline-offset-4 not-disabled:hover:decoration-text disabled:text-text-2 disabled:no-underline`, matching `linkClass`; applied the same crisp underline affordance to [PhoneScreen.tsx](../frontend/src/shared/components/PhoneScreen.tsx) back links, [MoreInfo.tsx](../frontend/src/shared/components/MoreInfo.tsx), and [ScheduleContextBar.tsx](../frontend/src/pages/schedules/SchedulePage/ScheduleContextBar.tsx) history disclosure.
+- **Active-row vs reviewed-row state separation (P1):** Switched active editing/changed table rows in [AlertTable.tsx](../frontend/src/pages/alerts/AlertTable.tsx) (noting rows) and [CorrectionForm.tsx](../frontend/src/pages/attendance/CorrectionForm.tsx) (changed/asked rows, test updated in [AttendanceCorrection.test.tsx](../frontend/src/pages/attendance/AttendanceCorrection.test.tsx)) from `bg-accent-subtle` (`#f4f4f5`, identical to dimmed/reviewed `bg-surface-2`) to `bg-signal-bg` (`#fff7ed`).
+- **Showroom Minimal visual consistency (P1/P2):** Updated [ChartBar.tsx](../frontend/src/pages/overview/ChartBar/ChartBar.tsx) from `h-3 rounded-sm` to sharp `h-1.5 rounded-none` matching `CoveragePanel` and `KpiCard`; removed `pt-1.5` from [SupervisorNav.tsx](../frontend/src/shared/components/SupervisorNav/SupervisorNav.tsx) (`SupervisorBottomNav`) and [CleanerBottomNav.tsx](../frontend/src/shared/components/CleanerBottomNav/CleanerBottomNav.tsx) so active `border-t-signal` rails sit flush with the top hairline; added `font-display` to [Tabs.tsx](../frontend/src/shared/components/Tabs.tsx) and [Segmented.tsx](../frontend/src/shared/components/Segmented.tsx); added `font-mono` numeric readouts and `rounded-none` cleanup in [FollowUpGroups.tsx](../frontend/src/pages/overview/FollowUpGroups/FollowUpGroups.tsx) and [BuildingComparison.tsx](../frontend/src/pages/overview/BuildingComparison/BuildingComparison.tsx); and synced minor wording nits in [MASTER.md](../design-system/janitorial/MASTER.md) (`8 px` / `size-2`) and [phone.md](../design-system/janitorial/pages/phone.md) (`border-2 border-accent`).
+- **Verification (directly observed):**
+  - WCAG 2.2 AA contrast audit script across all **43** foreground/background token pairs in [index.css](../frontend/src/index.css): **43/43 PASS, 0 failures**.
+  - `npm --prefix frontend run lint`: **0 errors**.
+  - `NODE_ENV=test npm --prefix frontend test`: **87/87 files, 807/807 tests passed, 0 failed, 0 skipped**.
+  - `npm --prefix frontend run build`: `dist/assets/index-CJQus5er.js` **403.39 kB** (**114.91 kB** gzip `<= 200 kB`).
+  - `python3 .agents/skills/unslop-ui/scripts/devibe_scan.py frontend/src`: **0 high, 6 medium (all intentional circles/dots), 0 low (vibe score 12)** across **433** files.
+  - Note: live localhost browser inspection / Playwright `accessibility.spec.ts` remains blocked by the sandbox HTTP proxy (`HTTP 400 Direct IP access is not allowed` on `127.0.0.1`) and stays on the owner pre-merge checklist below.
 
 ## Showroom Minimal frontend redesign (`feat/showroom-minimal-redesign`, 2026-12-04, Asia/Bangkok)
 

@@ -212,7 +212,7 @@ export function ScheduleContextBar({ view }: ScheduleContextBarProps) {
 
       {day.edit?.corrections.length ? (
         <details className="border-t border-border pt-2">
-          <summary className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent ${focusRing}`}>
+          <summary className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-display text-sm font-semibold text-text underline decoration-border-control underline-offset-4 hover:decoration-text ${focusRing}`}>
             <History aria-hidden="true" className="size-4" />
             <span>ประวัติการแก้ไขแผน</span>
           </summary>

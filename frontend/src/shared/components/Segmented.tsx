@@ -65,7 +65,7 @@ export function Segmented<T extends string>({
           onClick={() => onChange(option.value)}
           className={
             'relative -ml-px inline-flex cursor-pointer items-center justify-center border border-border-control bg-surface ' +
-            'font-semibold text-text first:ml-0 focus-visible:z-10 disabled:cursor-not-allowed disabled:text-text-2 ' +
+            'font-display font-semibold text-text first:ml-0 focus-visible:z-10 disabled:cursor-not-allowed disabled:text-text-2 ' +
             `${focusRing} ${look.button}`
           }
         >

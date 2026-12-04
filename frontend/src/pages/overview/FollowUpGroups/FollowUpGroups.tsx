@@ -14,7 +14,7 @@ export function FollowUpGroups({ title, max, items, onGroup }: FollowUpGroupsPro
           {title}
         </h2>
       </div>
-      <div className="rounded-lg border border-border bg-surface px-3 py-2">
+      <div className="rounded-none border border-border bg-surface px-3 py-2">
         <ul className="list-none">
           {items.map((item) => (
             <li key={item.key}>
@@ -23,11 +23,13 @@ export function FollowUpGroups({ title, max, items, onGroup }: FollowUpGroupsPro
                 data-tap=""
                 aria-pressed={item.selected}
                 onClick={() => onGroup(item.key)}
-                className={`flex min-h-12 w-full cursor-pointer flex-col gap-1.5 rounded-md px-2 py-2 text-left transition-colors hover:bg-surface-2 aria-pressed:bg-accent-subtle aria-pressed:inset-ring-2 aria-pressed:inset-ring-accent ${focusRing}`}
+                className={`flex min-h-12 w-full cursor-pointer flex-col gap-1.5 rounded-none px-2 py-2 text-left transition-colors hover:bg-surface-2 aria-pressed:bg-accent-subtle aria-pressed:inset-ring-2 aria-pressed:inset-ring-accent ${focusRing}`}
               >
                 <span className="flex w-full items-center gap-2">
                   <span className="min-w-0 flex-1 font-semibold wrap-break-word">{item.label}</span>{' '}
-                  <span className="shrink-0 text-text-3 tabular-nums">{item.text} พื้นที่</span>
+                  <span className="shrink-0 font-mono text-text-3 tabular-nums">
+                    {item.text} <span className="font-sans">พื้นที่</span>
+                  </span>
                   <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-accent" />
                 </span>
                 {item.percent !== null && <ChartBar percent={item.percent} tone={item.tone} />}

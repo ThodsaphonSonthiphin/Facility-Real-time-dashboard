@@ -24,7 +24,7 @@ export function CleanerBottomNav() {
       {/* Safe-area bottom inset keeps tap targets above the phone home bar; no token describes env() */}
       <nav
         aria-label="เมนูหลักแม่บ้าน"
-        className="grid grid-cols-3 gap-1 border-t border-border bg-surface px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))]"
+        className="grid grid-cols-3 gap-1 border-t border-border bg-surface px-2 pb-[max(8px,env(safe-area-inset-bottom))]"
       >
         <NavLink
           to="/my-work"

@@ -45,7 +45,7 @@ Each colour has one meaning: **Ink (`--color-accent`, `#09090B`) for primary act
 
 ### Status colours (facility-0047, facility-0245)
 
-A status is **always shown with its words** (never colour alone). `StatusChip` uses two context-aware appearances (`appearance="dot" | "solid"`): tables and general lists default to `'dot'` (a `7 px` / `size-2` colour dot with `aria-hidden="true"` beside Thai status text, no surrounding box); urgent outdoor phone surfaces (`NextJob`, `ResultScreen`) use `'solid'` (sharp `0 px` solid fill with white text and icon).
+A status is **always shown with its words** (never colour alone). `StatusChip` uses two context-aware appearances (`appearance="dot" | "solid"`): tables and general lists default to `'dot'` (an `8 px` / `size-2` colour dot with `aria-hidden="true"` beside Thai status text, no surrounding box); urgent outdoor phone surfaces (`NextJob`, `ResultScreen`) use `'solid'` (sharp `0 px` solid fill with white text and icon).
 
 | Point Status | Words | Tokens | Text / background / border (/ strong) |
 |---|---|---|---|
@@ -107,7 +107,7 @@ All with line height 1.25.
 ## Size and spacing
 
 - Spacing on the 4 px scale (`--spacing: 4px`).
-- Corners: sharp `0 px` (`rounded-none`, `--radius-md: 0px`, `--radius-lg: 0px`) is the default geometry for cards, tables, inputs, primary buttons, modals, drawers, and sheets. `rounded-sm` (`4 px`, `--radius-sm: 4px`) is reserved for compact nav pills in `SupervisorNav` and very small secondary header controls; `rounded-full` is only for `7 px` / `size-2` status dots (`aria-hidden="true"`).
+- Corners: sharp `0 px` (`rounded-none`, `--radius-md: 0px`, `--radius-lg: 0px`) is the default geometry for cards, tables, inputs, primary buttons, modals, drawers, and sheets. `rounded-sm` (`4 px`, `--radius-sm: 4px`) is reserved for compact nav pills in `SupervisorNav` and very small secondary header controls; `rounded-full` is only for `8 px` / `size-2` status dots (`aria-hidden="true"`).
 - Shadows (only 3 purpose-built tokens; standard cards have no shadow):
   - `shadow-overlay` (`0 12px 32px rgb(9 9 11 / 0.18)`) — Modal, Drawer, Sheet, Toast
   - `shadow-bottom-bar` (`0 -2px 8px rgb(9 9 11 / 0.06)`) — mobile `BottomBar` separation from scrolled content
